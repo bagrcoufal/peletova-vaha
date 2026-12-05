@@ -1,0 +1,59 @@
+OTOČNÁ ÚHLOVÁ REDUKCE Ø 64 mm PRO VÁŽICÍ KAZETU
+ASA díly pro studenou stolní zkoušku
+
+ROZSAH A ROZMĚRY
+Dva klíny po 10° dávají spojitě nastavitelné vychýlení 0–20°.
+Když se sklon obou klínů vyruší, osy napojení jsou rovnoběžné.
+Po vzájemném otočení klínů o 180° se sklony sčítají na 20°.
+Pootočením celé dvojice v hrdle kazety se nastavuje směr sklonu.
+
+Horní dutina Ø 64,8 mm pro vnější nátrubek šneku Ø 64 mm.
+Spodní čep Ø 64 mm se zasouvá 18 mm do stávající objímky
+kazety. Dolní svorka je navržená na její vnější Ø 71,2 mm.
+Při nulovém náklonu redukce zvyšuje horní okraj o cca 74 mm.
+Při náklonu se horní hrdlo posune i do strany. Počítej s místem
+pro objímky, sponu a matice. Otvor na přímých úsecích má Ø 58 mm.
+V modelu prošla zkušební koule Ø 57 mm ve 13 polohách kloubu.
+Známý je průměr šneku, před tiskem změř skutečný sklon od svislé
+nebo sklon roviny čela příruby od vodorovné. U šroubované příruby
+přizpůsob horní koncovku podle skutečné rozteče šroubů.
+
+TISK A SPOJOVACÍ MATERIÁL
+1× lower_wedge.stl          Spodní klín s čepem Ø 64 mm
+1× upper_wedge.stl          Horní klín s objímkou Ø 64,8 mm
+1× pilot_ring.stl           Středicí prstenec mezi klíny
+2× clamp_half.stl           Půlky stahovací objímky klínu, stejné
+2× azimuth_clamp_half.stl   Půlky dolní objímky, stejné
+4× M4 přibližně 35–40 mm dlouhé, podložky a samojistné matice
+1× hadicová spona na horní objímku Ø 74 mm, pás široký 8–12 mm
+
+Všechny STL jsou orientované na podložku. Půlky objímek a klíny
+tiskni z ověřeného profilu pro ASA. U vodorovných šroubových
+otvorů ověř podpory ve sliceru a po tisku začisti otvor Ø 4,5 mm.
+Před montáží zabrus případný lem z první vrstvy na lícování
+prstence a na plochách, které se vzájemně otáčejí.
+
+MONTÁŽ
+1. Vážicí box polož vodorovně na samostatnou pevnou podpěru.
+   Šnek ani hadice nemají nést jeho hmotnost nebo jej přitahovat.
+2. Do drážky spodního klínu vlož středicí prstenec, přilož horní
+   klín a volně nasaď obě půlky středové objímky. V-drážka
+   obepíná oba zkosené okraje přírub. M4 zatím jen lehce přitáhni.
+3. Zasuň čep do horního hrdla kazety. Dolní dvouprůměrovou
+   objímku nasaď přes spoj. Užší část je dole na objímce kazety,
+   širší část nahoře na válcové ploše spodního klínu.
+4. Natočením celé redukce v hrdle zvol směr. Vzájemným otočením
+   klínů zvol velikost sklonu. Před dotažením ověř souosost
+   s nátrubkem šneku při stále vodorovné kazetě a bez pnutí.
+5. Obě půlky každé objímky dotahuj rovnoměrně. Spáry mezi
+   půlkami mají po dotažení zůstat otevřené. Horní koncovku
+   stáhni sponou přes pružné drážky. Ověř, že nedošlo k deformaci.
+6. V modelu je volná cesta a lícování napojení geometricky
+   ověřené. Fyzicky zkoušej držení objímek, vůli, průchod
+   velké dávky a opakovatelnost vážení. Žádnou nosnou hmotnost
+   nepřenášej přes tištěnou objímku.
+
+Parametr wedge_angle v souboru OpenSCAD mění sklon každého klínu.
+Výchozích 10° je předpoklad, protože skutečný úhel zatím neznáme.
+Parametr twist řídí vzájemné natočení pouze v náhledu sestavy.
+Tento ASA doplněk je určen pro studený prototyp mimo hořák.

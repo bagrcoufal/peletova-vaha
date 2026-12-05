@@ -1,0 +1,55 @@
+ZJEDNODUŠENÝ PŘÍMÝ POHON PRO STŘEDOVOU KAZETU Ø 64 mm
+
+Servo, hladká hřídel Ø 8 mm a kotouč jsou v jedné ose.
+Otáčí se hřídel a kotouč. Dutý sloup, ložisková příčka
+a miska jsou pevné vůči společnému váženému rámu.
+Horní vstup a plášť se váženého rámu nedotýkají.
+
+NOVÉ TIŠTĚNÉ DÍLY
+bowl_deck.stl      Miska a horní deska v jednom kuse
+center_carrier.stl Nosná příčka a dutý sloup v jednom kuse
+dog.stl            Stupňovitá spojka s drážkou pro páku serva
+horn_gauge.stl     Měrka dvou šířek drážky na skutečnou páku
+
+Ostatní STL jsou stejné jako u středové kazety. V ZIPu jsou
+i tyto nezměněné díly. Pro rozměry pláště, hrdla, tenzometr
+a zapojení dál platí návod k původní kazetě. Předchozí pokyny
+k samostatnému sloupu, samostatné misce a dvojici hnacích kolíků
+se nahrazují postupem níže.
+
+MONTÁŽ PŘÍMÉHO POHONU
+1. Použij stejná dvě ložiska 688-2RS, 8 × 16 × 5 mm,
+   a hladkou ocelovou hřídel Ø 8 mm délky přibližně 44–45 mm.
+   Nejdřív ověř sedlo dílem bearing_coupon.stl. U sedel se
+   profil ASA může projevit rozdílem několika desetin.
+2. Horní ložisko se vloží shora, dolní zespodu přes otvor
+   v příčce. Dolní zachytí dvě zapuštěné hlavy šroubů M3 × 4
+   (průměr hlavy přibližně 5,8–6,2 mm). Hlavy mají přesahovat
+   přes hranu vnějšího kroužku, zůstat v rovině spodku příčky
+   a nedotýkat se vnitřního kroužku. V modelu jsou vodicí
+   otvory Ø 2,65 mm hluboké přibližně 4,2 mm a kuželové
+   zahloubení. Skutečné zapuštění ověř před sestavením.
+3. Na horní ložisko dej podložku, která se dotýká jen jeho
+   vnitřního kroužku. V modelu je pro ni 0,60 mm. Hřídel
+   zajisti stavěcím šroubem M3 v horním náboji kotouče a
+   ve spodní spojce. Dvě malé plošky na ocelové hřídeli
+   zlepší jistotu záběru stavěcích šroubů.
+4. Na servo připevni rovnou původní páku, nejlépe se dvěma
+   protilehlými rameny. Změř šířku místa, které se zasune
+   do spojky. Měrka horn_gauge má výchozí drážky 5,6 a 6,0 mm.
+   Pokud nesedí, změň v OpenSCAD parametr horn_slot_width
+   podle naměřené šířky a zkušebního výtisku.
+5. Posuň příčku serva na stávajících tyčích M4, aby páka
+   zapadla do drážky spojky, měla axiální vůli a nezvedala
+   hřídel. Tělo serva nesmí dosedat na tenzometr. Spojka
+   má přenášet otáčení boky drážky. Axiální váhu kotouče
+   nese horní ložisko. Stavěcí šroub ve spojce zapusť
+   do obrysu, aby nikde nedrhl.
+6. Rám nech volně na nosném konci tenzometru a ověř ruční
+   otáčení v celém rozsahu 0–120°. Teprve potom nastav
+   krajní pulzy serva a ověř oba Hallovy snímače. Po výměně
+   dílů znovu zkalibruj váhu. Firmware pro Nano se nemění.
+
+První zkoušky patří na stůl mimo hořák. Digitální kontrola
+vůle nenahrazuje ověření vytištěné spojky, páky a měření
+s peletami.

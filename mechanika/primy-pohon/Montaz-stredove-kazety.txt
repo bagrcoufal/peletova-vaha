@@ -1,0 +1,122 @@
+STŘEDOVÁ VÁŽICÍ KAZETA Ø 64 mm
+Tisková sada pro studený stolní prototyp
+
+ROZMĚRY
+Horní objímka Ø 64,8 mm pro vnější výsyp Ø 64 mm.
+Dolní nátrubek má vnější Ø 64 mm pro původní hadici.
+Světlost vstupu je Ø 58 mm a výstupu Ø 57,6 mm. Porovnej
+s původním výsypem. Vnější rozměry jsou přibližně
+209 × 188 × 242 mm bez vyčnívajících matic a kabelů.
+Rozměr největšího dílu v půdorysu je 209 × 188 mm bez lemu.
+Kotouč Ø 160 mm má otvor Ø 58 mm a je o 45 mm odsazený
+vůči výsypu. Otočení o 120° otvory zcela oddělí.
+Objímka může mít po tisku jiný rozměr podle profilu ASA.
+
+STL DÍLY
+fit_gauge.stl       Měrka horního a dolního napojení
+bearing_coupon.stl  Zkouška sedel ložisek, menší Ø 16,15 mm
+                    a větší Ø 16,35 mm ve výchozím modelu
+inlet.stl           Horní pevné víko s nátrubkem
+upper_shell.stl     Horní část pevného pláště
+lower_shell.stl     Dolní část pevného pláště
+base.stl            Pevné dno a patka pro tenzometr
+chute.stl           Pevná vnitřní trubka pod výsypem
+tail.stl            Dolní nátrubek s přírubou
+bowl.stl            Vážicí miska
+deck.stl            Pevné dno vážené misky, nad kotoučem
+rotor.stl           Otočný kotouč s nábojem a kapsou pro magnet
+column.stl          Dutý sloup pro dvě ložiska
+bearing_bridge.stl  Příčka nesoucí sloup a Hallovy snímače
+servo_bridge.stl    Příčka s drážkami pro servo
+saddle.stl          Spodní příčka váženého rámu
+dog.stl             Unašeč hřídele se dvěma drážkami pro kolíky
+hall_holder.stl     Stojánek pro Hallův snímač, tiskne se dvakrát
+
+Celkem je v ZIPu 17 STL včetně dvou zkušebních dílů.
+Tiskové díly jsou orientované na podložku. Při slicování ověř
+přemostění a podpory u bočních otvorů a nábojů. Vysoké obvodové
+díly a plochý kotouč z ASA tiskni s ověřeným profilem, který
+omezuje kroucení. Po tisku začisti otvor kotouče a zkontroluj
+jeho rovinnost. Horní plocha kotouče se nemá dotýkat desky.
+
+CO JE POTŘEBA NAVÍC
+• 2 ložiska 688-2RS s rozměry 8 × 16 × 5 mm. Nejdřív vytiskni
+  měrku bearing_coupon a ověř lehké, souosé zasunutí.
+  V OpenSCAD lze upravit bearing_seat a bearing_depth.
+• Ocelová hladká hřídel Ø 8 mm, orientační délka 44–45 mm
+  podle podložek. Připrav mělké plošky pro M3 stavěcí šrouby.
+  K hornímu ložisku použij distanční podložku s otvorem Ø 8 mm
+  a vnějším průměrem, který dosedá jen na vnitřní kroužek.
+  V modelu je pro ni 0,60 mm. Dolaď podle skutečných dílů.
+• Mikroservo s polohovým řízením a změřeným použitelným
+  rozsahem alespoň 120°. Drážky jsou pro pouzdro třídy MG90S
+  přibližně 22,8 × 12,2 mm. Skutečná poloha příruby a originální
+  páky se při montáži nastaví výškou příčky a podložkami.
+• Originální páka serva a dva hladké hnací kolíky Ø 3 mm,
+  přibližně 16 mm od sebe. Unašeč má podlouhlá sedla pro
+  doladění polohy. Kolíky upevni do vhodné originální páky
+  nebo do mezikusu přišroubovaného k páce. Část kolíků má
+  zůstat hladká a má klouzat v unašeči. Páka nesmí axiálně
+  tlačit na unašeč. Konkrétní páka a kolíky nejsou součástí STL.
+• 4 závitové tyče M4 asi 110 mm pro vážený rám a 4 tyče M5
+  asi 205 mm pro plášť. Přidej matice a podložky. U horní
+  desky zvol podložky s vnějším Ø nejvýše 8 mm a zkontroluj,
+  že žádný spojovací materiál nezasahuje do rotoru.
+• Nosníkový tenzometr s referenčním tělem 80 × 12,7 × 12,7 mm,
+  roztečí 15 mm uvnitř dvojice a 55 mm mezi odpovídajícími
+  otvory na koncích. Rozteče ověř s výkresem svého kusu.
+  U varianty TAL220 je pevný konec M5 a zátěžový konec M4.
+• 2 digitální Hallovy snímače s aktivní nulou, například
+  DRV5033 pro 3,3 V, a 1 magnet Ø 5 × 2 mm. Magnet zapusť
+  do spodní strany kotouče. Stojánky snímačů se výškově
+  dolaďují podložkami. Pro osazení lze použít smršťovací
+  bužírku nebo tenký pásek přes příčnou drážku.
+
+MONTÁŽ A ZKOUŠKA NA STOLE
+1. Ověř obě spojky dílem fit_gauge a výtiskem bearing_coupon
+   dosažitelný rozměr uložení. Uprav hodnoty v SCAD podle kusu.
+2. Pevný konec tenzometru přišroubuj zespodu přes patku na base
+   do jeho závitů. Dej pod něj pevnou distanci přibližně
+   1,5 mm. Na volný konec přišroubuj saddle přes nezávislou
+   podložku přibližně 1,8 mm. Střed i volný konec nosníku
+   musí mít vůli od pevného dna.
+3. Na vnitřní tyče M4 se odspodu nasouvají saddle, servo_bridge,
+   bearing_bridge a deck. Pod nimi i nad nimi použij vhodné
+   matice nebo distanční trubky. Výchozí vzdálenosti mezi
+   dolními plochami příček zdola nahoru jsou 24 mm,
+   14,75 mm a 44,25 mm. Rozměr u serva dolaď podle páky.
+4. Usaď obě ložiska do sloupu a ten připevni dvěma šrouby M3
+   k bearing_bridge. Nasuň hřídel a zafixuj náboj kotouče
+   a spodní unašeč stavěcími šrouby. Hmotnost kotouče má jít
+   přes podložku do horního ložiska. Pod spodním ložiskem
+   ponech unašeči vůli. Před nasazením serva zkontroluj
+   volný chod a axiální vůli, ideálně v řádu desetin mm.
+5. Ustav servo souose a nastav kolíky do unašeče. Kolíky mají
+   přenášet otáčení boky drážek. Mezi pákou a unašečem nechej
+   axiální vůli okolo 0,5–1 mm podle skutečného spoje. Při
+   ručním otočení se kotouč nesmí nikde zvedat ani drhnout.
+6. Připevni misku na deck třemi M3. V modelu má kotouč nahoře
+   provozní vůli 0,65 mm, ověř ji po celé ploše. Záporný směr Y
+   označuje polohu ZAVŘENO, poloha na kladné straně X vůči ose
+   označuje OTEVŘENO. U každé polohy ověř sepnutí jen jednoho
+   snímače a při výsypu překrytí otvorů. Podle skutečné
+   citlivosti Hallova snímače uprav vzdálenost magnetu.
+7. Chute vystřeď na pevné dno a připevni vně průtoku. Spodní
+   tail se připojí třemi M3. Pevné víko, oba pláště a dno
+   stáhni čtyřmi M5. Plášť nesmí nést misku, servo ani sloup,
+   musí mezi nimi zůstat vůle. K horní misce vedou pelety
+   krátkým volným pádem z pevného víka.
+8. Pro elektrické připojení lze použít předchozí 5V servo a
+   firmware. Aktivní nula z Hallových snímačů patří na vstupy
+   ZAVŘENO (GPIO26) a OTEVŘENO (GPIO27), společná zem je nutná.
+   Napájení snímačů 3,3 V a pro každý otevřený výstup
+   pull-up 10 kΩ na 3,3 V. Před měřením znovu nastav krajní
+   polohy serva a přepočítej kalibraci váhy.
+9. Ověř úbytek porovnáním s nezávislou vahou pod výstupem.
+   Zkus i větší startovací dávku a schválně přisyp pelety
+   během výsypu. Spojení, volný chod s peletami, síla serva
+   a přesnost vyžadují skutečnou stolní zkoušku.
+
+ASA sestava je určená výhradně pro studenou zkoušku mimo hořák.
+Pro provozní montáž je potřeba posoudit kovové provedení,
+přívod paliva při výpadku a ochranu proti zpětnému prohoření.

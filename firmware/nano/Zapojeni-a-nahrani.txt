@@ -1,0 +1,55 @@
+VÁHA PELET S ARDUINO NANO V3.0
+Klasické Nano s ATmega328P a datovým kabelem mini-USB.
+
+NAHRÁNÍ
+1. Pro první nahrání připoj samotné Nano k počítači datovým
+   kabelem USB–mini-B. Deska dostane 5 V přes USB.
+2. V Arduino IDE nainstaluj balíček Arduino AVR Boards a vyber
+   Arduino Nano, procesor ATmega328P a port, který se objeví
+   po připojení. Knihovny jsou Servo od Arduino a HX711 Arduino
+   Library od Bogdana Neculy. EEPROM je součástí AVR balíčku.
+3. Klikni na Nahrát. Pokud se port zobrazuje, ale nahrávání
+   selže se synchronizační chybou avrdude, zkus volbu
+   ATmega328P (Old Bootloader). Čip může být u klonu jiný.
+   Když port vůbec nepřibude, zkontroluj datový kabel a typ
+   USB–sériového čipu podle potisku desky.
+
+ZAPOJENÍ
+HX711 DAT                          A0 jako digitální vstup
+HX711 CLK                          A1 jako digitální výstup
+Hallův snímač ZAVŘENO               D5
+Hallův snímač OTEVŘENO              D7
+Řídicí signál serva                 D6
+Stavová kontrolka                   vestavěná LED na D13
+Volitelný OLED SSD1306, adresa 0x3C  SDA/A4 a SCL/A5
+
+Pro Nano V3.0 počítej s 5V logikou. Napájení a logické úrovně
+HX711, Hallových snímačů a OLED ověř podle konkrétních modulů.
+U I²C displeje pro výhradně 3,3V logiku použij převodník
+úrovní; některé moduly podporují přímo 5V zapojení.
+Servo má vlastní stabilní 5V zdroj, jehož zem se propojí
+se zemí Nano. Při napájení Nano přes USB nespojuj jeho vývod
+5 V s kladným pólem samostatného zdroje serva.
+
+OVLÁDÁNÍ
+Monitor sériové linky 115200 baud, zakončení řádku LF. Začni
+příkazem HELP. Před nasazením kotouče zkalibruj servo pomocí
+JOG a nastav obě krajní hodnoty PULSE <zavřeno_us> <otevřeno_us>.
+Zkontroluj OPEN, CLOSE a STATUS. S prázdnou zavřenou miskou
+použij TARE. Přidej ověřené závaží a použij například CAL 100
+pro 100 gramů. Odeber závaží a použij RUN. STOP vypne impulzy
+pro servo. Před odpojením napájení použij SAVE; součet se také
+automaticky ukládá do EEPROM při změnách.
+
+Pro volitelný OLED nainstaluj SSD1306Ascii od Billa Greimana
+a v programu změň PELETY_OLED z 0 na 1. Displej zobrazí stav,
+poslední dávku a celkový součet. Tlačítka zatím nahrazují
+příkazy ze sériového monitoru.
+
+Program zachovává 500 ms ustálení hmotnosti před výsypem.
+Pro první zkoušky použij studený prototyp mimo hořák. Kotouč
+se při ztrátě napájení sám neotevře.
+
+PODKLADY
+https://docs.arduino.cc/hardware/nano/
+https://support.arduino.cc/hc/en-us/articles/4401874304274-Select-the-right-processor-for-Arduino-Nano
