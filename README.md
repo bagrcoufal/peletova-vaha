@@ -4,10 +4,16 @@ Stolní prototyp měří hmotnost jednotlivých dávek dřevěných pelet. Pelet
 
 První zkoušky probíhají mimo hořák. Mechanické díly se tisknou z PLA a pelety se sypou ručně do misky. Verze pro montáž k hořáku zatím není ověřená.
 
+## Dokumentace
+
+- [Seznam součástek](dokumentace/seznam-soucastek.md)
+- [Schéma zapojení](dokumentace/zapojeni.md) pro Nano, HX711, servo, Hallovy snímače, LCD a tlačítka
+
 ## Mechanika
 
 - [Přímý pohon](mechanika/primy-pohon) obsahuje zdroj OpenSCAD, 16 STL a montážní podklady. Používá hladkou hřídel Ø8 mm, dvě ložiska 688-2RS a polohové servo MG90S 180°.
 - [Otočná redukce Ø64 mm](mechanika/otocna-redukce) je samostatný návrh pro nastavení sklonu vstupu v rozsahu 0–20°.
+- [Rozpracované STL pro snímač s roztečí 10 mm](mechanika/rozpracovane/uchyceni-10mm) obsahují alternativní základnu a držák. Montáž na konkrétní snímač čeká na ověření.
 - Před tiskem základny a držáku ověř rozteč závitů na váhovém snímači. Aktuální model má rozteč 15 mm. U vybraného 1kg snímače prodejce uvádí 10 mm.
 
 ## Firmware

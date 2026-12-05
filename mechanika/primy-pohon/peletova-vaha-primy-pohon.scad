@@ -7,6 +7,10 @@ bearing_seat = 16.15;
 bearing_depth = 5.05;
 shaft_bore = 8.25;
 servo_slot_width = 13.8;
+cell_pair_pitch = 15; // Rozteč uvnitř jedné dvojice otvorů.
+cell_mount_spacing = 55; // Rozteč mezi středy obou dvojic.
+cell_free_clearance = 4.5;
+cell_fixed_clearance = 5.5;
 rotor_angle = 0; // 0 zavřeno, 120 otevřeno
 $fn = 96;
 
@@ -39,8 +43,10 @@ posts = [[45,-85],[45,85],[129,-33],[129,33]];
 column_bolts = [[axis_x,-15],[axis_x,15]];
 bowl_screws = [[-36,0],[18,-31],[18,31]];
 tail_screws = [[-40,0],[20,34.6],[20,-34.6]];
-cell_free = [[axis_x,-35],[axis_x,-20]];
-cell_fixed = [[axis_x,20],[axis_x,35]];
+cell_free = [[axis_x, -(cell_mount_spacing+cell_pair_pitch)/2],
+             [axis_x, -(cell_mount_spacing-cell_pair_pitch)/2]];
+cell_fixed = [[axis_x, (cell_mount_spacing-cell_pair_pitch)/2],
+              [axis_x, (cell_mount_spacing+cell_pair_pitch)/2]];
 eps = 0.02;
 function sensor_point(angle) = [axis_x+72*cos(angle), 72*sin(angle)];
 
@@ -217,7 +223,7 @@ module saddle() {
             span(cell_free[0],cell_free[1],19,19,6);
             for(p=posts) span([axis_x,-27],p,19,9,6);
         }
-        drill(cell_free,4.5,-eps,6+2*eps);
+        drill(cell_free,cell_free_clearance,-eps,6+2*eps);
         drill(posts,4.4,-eps,6+2*eps);
         translate([axis_x-7,-9,-eps]) cube([14,29,6+2*eps]);
     }
@@ -267,7 +273,7 @@ module base() {
         cyl(z=base_z-6-eps,d=hose_od-2*wall,h=6+2*eps);
         drill(tail_screws,3.5,base_z-6-eps,6+2*eps);
         drill(tie,5.6,base_z-6-eps,6+2*eps);
-        drill(cell_fixed,5.5,base_z-6-eps,cell_fixed_z-base_z+6+2*eps);
+        drill(cell_fixed,cell_fixed_clearance,base_z-6-eps,cell_fixed_z-base_z+6+2*eps);
     }
 }
 module tail() {

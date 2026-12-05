@@ -1,5 +1,8 @@
 ZJEDNODUŠENÝ PŘÍMÝ POHON PRO STŘEDOVOU KAZETU Ø 64 mm
 
+Pro aktuální zapojení Nano použij dokumentace/zapojeni.md
+v kořeni repozitáře. Starší návod obsahuje i původní zapojení ESP32.
+
 Servo, hladká hřídel Ø 8 mm a kotouč jsou v jedné ose.
 Otáčí se hřídel a kotouč. Dutý sloup, ložisková příčka
 a miska jsou pevné vůči společnému váženému rámu.
