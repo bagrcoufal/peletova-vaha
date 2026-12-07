@@ -67,7 +67,7 @@ CO JE POTŘEBA NAVÍC
   otvory na koncích. Rozteče ověř s výkresem svého kusu.
   U varianty TAL220 je pevný konec M5 a zátěžový konec M4.
 • 2 digitální Hallovy snímače s aktivní nulou, například
-  DRV5033 pro 3,3 V, a 1 magnet Ø 5 × 2 mm. Magnet zapusť
+  DRV5033 pro 3,3 V, a 1 magnet Ø 10 × 2 mm. Magnet zapusť
   do spodní strany kotouče. Stojánky snímačů se výškově
   dolaďují podložkami. Pro osazení lze použít smršťovací
   bužírku nebo tenký pásek přes příčnou drážku.

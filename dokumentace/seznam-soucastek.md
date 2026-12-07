@@ -10,7 +10,7 @@
 | 1 | Polohové servo MG90S 180° | Originální páčka pro přímou spojku. |
 | 2 | Digitální Hallův spínač A3144 nebo 44E | Jeden pro zavřeno, druhý pro otevřeno. Před zapojením ověř pořadí pinů konkrétního kusu. |
 | 2 | Odpor 4,7 kΩ | Pull-up z výstupu každého samostatného Hallova spínače na 5 V. U modulu ověř, zda už odpor obsahuje. |
-| 1 | Magnet Ø5 × 2 mm | Na kotouči. Před upevněním ověř polaritu u obou Hallových spínačů. |
+| 1 | Magnet Ø10 × 2 mm | Na kotouči. Před upevněním ověř polaritu u obou Hallových spínačů. |
 | 1 | LCD Tianma TM162G, 16 × 2 | Pro stolní test byl ověřený paralelní LCD. |
 | 1 | Potenciometr 10 kΩ | Kontrast LCD. |
 | 3 | Tlačítko NO bez aretace | START/STOP, TARE a SEZÓNA. Pro zkoušku stačí tři mikrospínače. |

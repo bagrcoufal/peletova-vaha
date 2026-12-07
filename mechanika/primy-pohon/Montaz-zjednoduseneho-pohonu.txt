@@ -8,6 +8,12 @@ Otáčí se hřídel a kotouč. Dutý sloup, ložisková příčka
 a miska jsou pevné vůči společnému váženému rámu.
 Horní vstup a plášť se váženého rámu nedotýkají.
 
+MAGNET KOTOUČE
+Použij jeden magnet Ø 10 × 2 mm. Kapsa na spodní straně
+kotouče má Ø 10,4 mm a hloubku 2,25 mm. Před upevněním
+ověř polaritu vůči oběma Hallovým snímačům a zkontroluj,
+že magnet nepřesahuje spodní plochu kotouče.
+
 NOVÉ TIŠTĚNÉ DÍLY
 bowl_deck.stl      Miska a horní deska v jednom kuse
 center_carrier.stl Nosná příčka a dutý sloup v jednom kuse

@@ -7,6 +7,8 @@ bearing_seat = 16.15;
 bearing_depth = 5.05;
 shaft_bore = 8.25;
 servo_slot_width = 13.8;
+magnet_od = 10;
+magnet_thickness = 2;
 cell_pair_pitch = 15; // Rozteč uvnitř jedné dvojice otvorů.
 cell_mount_spacing = 55; // Rozteč mezi středy obou dvojic.
 cell_free_clearance = 4.5;
@@ -136,6 +138,7 @@ module side_setscrew(x,z) {
 }
 module rotor() {
     // Otvor je v nulové souřadnici při otevření. Magnet je ve spodní ploše.
+    magnet_position = sensor_point(0);
     difference() {
         union() {
             cyl(axis_x,0,0,2*rotor_radius,rotor_thick);
@@ -144,7 +147,8 @@ module rotor() {
         cyl(z=-eps,d=port,h=rotor_thick+2*eps);
         cyl(axis_x,0,-hub_length-eps,shaft_bore,hub_length+rotor_thick+2*eps);
         side_setscrew(axis_x,-4);
-        cyl(axis_x+72,0,-eps,5.4,2.25+eps);
+        cyl(magnet_position[0],magnet_position[1],-eps,
+            magnet_od+0.4,magnet_thickness+0.25+eps);
     }
 }
 module column() {
