@@ -14,6 +14,30 @@ kotouče má Ø 10,4 mm a hloubku 2,25 mm. Před upevněním
 ověř polaritu vůči oběma Hallovým snímačům a zkontroluj,
 že magnet nepřesahuje spodní plochu kotouče.
 
+DRŽÁKY HALLOVÝCH SNÍMAČŮ
+Vytiskni dva. Snímač TO-92 polož naplocho do horní drážky
+4,6 mm široké a 2 mm hluboké. Potištěná strana směřuje
+ke kotouči. Vývody veď ven otevřeným koncem drážky. Pásek
+do šířky 2,5 mm provlékni napříč pod snímačem a obtoč přes
+tělo. Hlavu pásku nech na boku, mimo dráhu kotouče.
+
+Každý držák přišroubuj zespodu přes středovou příčku šroubem
+M3 × 12. Do výtisku předem vyřízni závit M3. Podložkami pod
+držák lze přiblížit snímač k magnetu. Nech vůli i po zajištění
+páskem a zkontroluj bez napájení volné otáčení kotouče.
+S magnetem ověř jeden signál v poloze otevřeno a druhý v poloze
+zavřeno. Skutečnou spínací vzdálenost ověř na stole.
+
+KABELY
+Při dotažení natoč otevřený konec drážky k nejbližší
+vnitřní tyči M4. Od snímače veď izolované vodiče hned
+dolů pod kotouč a přichyť je k příčce a tyči M4 váženého
+rámu. Svazek spoj s kabelem serva níž u spodní příčky.
+Mezi váženým rámem a pevnou základnou nech měkkou volnou
+smyčku. Na obou stranách smyčky kabel uchyť a ověř, že se
+při zatížení pohybuje volně. U zavřeného pláště může svazek
+pokračovat po pevné straně k panelu elektroniky.
+
 NOVÉ TIŠTĚNÉ DÍLY
 bowl_deck.stl      Miska a horní deska v jednom kuse
 center_carrier.stl Nosná příčka a dutý sloup v jednom kuse

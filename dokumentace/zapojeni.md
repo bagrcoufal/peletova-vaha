@@ -35,6 +35,8 @@ Tenzometr zapoj k HX711 podle označení signálů `E+` a `E−` pro buzení mů
 
 Samostatné Hallovy spínače mají napájení z logické větve 5 V. Každý výstup má vlastní pull-up 4,7 kΩ na 5 V a při sepnutí jde do nuly. Před složením ověř pinout konkrétního typu a polaritu magnetu.
 
+Svazek od obou snímačů a serva přichyť k vnitřním tyčím M4. Mezi váženým rámem a pevnou základnou nech volnou smyčku z pružných vodičů. Po přichycení svazku ověř, že se při zatížení váha ustálí a po odlehčení se vrací na nulu.
+
 ## Ověřený test panelu s TM162G
 
 | Pin LCD | Signál | Zapojení |

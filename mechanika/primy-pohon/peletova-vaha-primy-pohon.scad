@@ -257,14 +257,14 @@ module horn_gauge() {
 }
 
 module hall_holder() {
-    // Výškové doladění podložkami. TO-92 uchytit v horní drážce páskem.
+    // Spodní otvor pro závit M3, horní průvlak pro pásek široký do 2,5 mm.
     difference() {
         union() {
             cyl(d=12,h=3);
             cyl(d=8.5,h=30);
         }
-        cyl(z=-eps,d=3.35,h=30+2*eps);
-        translate([0,0,26]) rotate([0,90,0]) cylinder(d=2.6,h=7,center=true);
+        cyl(z=-eps,d=2.7,h=8+eps);
+        translate([-5,-1.6,25.2]) cube([10,3.2,1.65]);
         translate([-2.3,-4.5,28]) cube([4.6,9,2+eps]);
     }
 }

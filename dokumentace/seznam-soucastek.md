@@ -26,6 +26,8 @@
 | 4 | Závitová tyč M4, přibližně 110 mm | Vnitřní vážený rám. Použij odpovídající matice a podložky. |
 | 1 | Distanční podložka pro Ø8 mm | U horního ložiska dosedá pouze na vnitřní kroužek. Model vychází z tloušťky 0,60 mm. |
 | 2 | Zapuštěný šroub M3 × 4 | Jištění dolního ložiska. Ověř tvar a průměr hlavy podle montážního návodu. |
+| 2 | Šroub M3 × 12 | Upevnění držáků Hallových snímačů zespodu přes příčku. |
+| 2 | Úzký stahovací pásek do 2,5 mm | Uchycení snímačů v horní drážce držáků. |
 | 2 | Stavěcí šroub M3 | Pro náboj kotouče a spojku serva. |
 | dle snímače | Upevňovací šrouby a distanční podložky pro tenzometr | Závity a délky ověř na zakoupeném kusu. Oba konce nosníku musí být mechanicky nezávislé. |
 | 1 sada | STL pro přímý pohon | PLA pro zkoušku mimo hořák. Stojánek `hall_holder` vytiskni dvakrát. |
