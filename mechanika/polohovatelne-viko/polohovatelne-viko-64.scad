@@ -45,10 +45,8 @@ module adjustable_lid() {
         translate([0,0,lid_plane]) mirror([0,0,1]) pilot_seat();
 
         // Montážní souřadnice z původního víka.
-        let($fn=96) {
+        let($fn=96)
             drill([[4,-86],[4,86],[154,-55],[154,55]],5.6,-eps,lid_thickness+2*eps);
-            drill([[100,35]],12,-eps,lid_thickness+2*eps);
-        }
     }
 }
 

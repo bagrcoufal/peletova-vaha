@@ -2,7 +2,7 @@
 
 Víko se montuje na stávající horní plášť vážicí kazety. V jeho desce je natištěná vodorovná příruba. Na ní se otáčí spodní klín, který určuje směr náklonu. Mezi oběma klíny se nastavuje velikost náklonu od 0 do 20°. Nasazovací konec má vnitřní Ø64,8 mm pro nátrubek s vnějším Ø64 mm.
 
-Při nulovém náklonu je horní okraj 90 mm nad spodní plochou víka, přibližně o 17 mm níž než se samostatnou redukcí na původním víku. Rozteče otvorů a dosedací plocha kazety odpovídají původnímu víku. Při naklopení počítej i s pohybem koncovky do strany.
+Při nulovém náklonu je horní okraj 90 mm nad spodní plochou víka, přibližně o 17 mm níž než se samostatnou redukcí na původním víku. Rozteče čtyř montážních otvorů a dosedací plocha kazety odpovídají původnímu víku. Při naklopení počítej i s pohybem koncovky do strany.
 
 ![Víko s nátrubkem při náklonu 20°](viko-20.png)
 
