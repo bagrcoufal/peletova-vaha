@@ -12,6 +12,7 @@ První zkoušky probíhají mimo hořák. Mechanické díly se tisknou z PLA a p
 ## Mechanika
 
 - [Přímý pohon](mechanika/primy-pohon) obsahuje zdroj OpenSCAD, 16 STL a montážní podklady. Používá hladkou hřídel Ø8 mm, dvě ložiska 688-2RS a polohové servo MG90S 180°.
+- [Horní víko s polohovatelným nátrubkem Ø64 mm](mechanika/polohovatelne-viko) je přímo kompatibilní s horním pláštěm kazety. Rozsah náklonu je 0–20°.
 - [Otočná redukce Ø64 mm](mechanika/otocna-redukce) je samostatný návrh pro nastavení sklonu vstupu v rozsahu 0–20°.
 - [Rozpracované STL pro snímač s roztečí 10 mm](mechanika/rozpracovane/uchyceni-10mm) obsahují alternativní základnu a držák. Montáž na konkrétní snímač čeká na ověření.
 - Před tiskem základny a držáku ověř rozteč závitů na váhovém snímači. Aktuální model má rozteč 15 mm. U vybraného 1kg snímače prodejce uvádí 10 mm.
