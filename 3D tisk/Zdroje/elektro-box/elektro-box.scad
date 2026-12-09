@@ -31,7 +31,8 @@ hx711_sirka = 21;
 hx711_vyska = 34;
 hx711_roztec = 15;
 hx711_od_okraje = 5; // Střed otvorů od bližší krátké hrany.
-hx711_prumer_otvoru = 2.4; // Předběžná hodnota.
+montazni_prumer_desek = 3; // LCD, USB-C, HX711 a pájivé pole.
+hx711_vodici_prumer = 2; // Předvrtání ve sloupku pro šroub M2,5.
 nano_sirka = 19;
 nano_vyska = 45;
 
@@ -137,8 +138,11 @@ module panel_box_draft(depth=45) {
             }
             rear_flange(depth);
             usb_mount_bosses();
+            hx711_supports();
         }
         usb_openings();
+        hx711_mounts() translate([0,0,-6])
+            cylinder(d=hx711_vodici_prumer,h=6+eps);
     }
 }
 
@@ -165,11 +169,22 @@ module pcb_outline(center,width,height,thickness=1.6) {
 
 module panel_lcd_board_preview() {
     // Zadní obrys a konektor LCD jsou odhad pro rozvržení.
-    pcb_outline([0,lcd_y,lcd_hloubka_k_dosednuti-lcd_presah],123,43);
+    lcd_seat = lcd_hloubka_k_dosednuti-lcd_presah;
+    difference() {
+        pcb_outline([0,lcd_y,lcd_seat],123,43);
+        lcd_mounts() translate([0,0,lcd_seat-eps])
+            cylinder(d=montazni_prumer_desek,h=1.6+2*eps);
+    }
 }
 
 module panel_perfboard_preview() {
-    pcb_outline(pole_stred,pajive_pole_sirka,pajive_pole_vyska);
+    difference() {
+        pcb_outline(pole_stred,pajive_pole_sirka,pajive_pole_vyska);
+        // Náhled otvorů. Rozteč rohových sloupků zatím není zaměřená.
+        for(x=[-1,1],y=[-1,1])
+            translate(pole_stred+[x*(pajive_pole_sirka/2-3),y*(pajive_pole_vyska/2-3),-eps])
+                cylinder(d=montazni_prumer_desek,h=1.6+2*eps);
+    }
 }
 
 module hx711_mounts() {
@@ -177,11 +192,21 @@ module hx711_mounts() {
         translate(hx_stred+[x,-hx711_vyska/2+hx711_od_okraje,0]) children();
 }
 
+module hx711_supports() {
+    hole_y = hx_stred[1]-hx711_vyska/2+hx711_od_okraje;
+    height = hx_stred[2]-celo_tloustka+eps;
+    hx711_mounts() translate([0,0,-height]) hull() {
+        cylinder(d=7,h=height);
+        translate([-2.8,usb_podlaha_y+tloustka_bocnice-hole_y-eps,0])
+            cube([5.6,1.4,height]);
+    }
+}
+
 module panel_hx_board_preview() {
     difference() {
         pcb_outline(hx_stred,hx711_sirka,hx711_vyska);
         hx711_mounts() translate([0,0,-eps])
-            cylinder(d=hx711_prumer_otvoru,h=1.6+2*eps);
+            cylinder(d=montazni_prumer_desek,h=1.6+2*eps);
     }
 }
 
@@ -193,7 +218,7 @@ module panel_usb_board_preview() {
     board_bottom = usb_podlaha_y+usb_presah_pres_hranu_desky;
     difference() {
         pcb_outline([0,board_bottom+6,usb_dosednuti_z],22,12);
-        usb_mounts() translate([0,0,-eps]) cylinder(d=2.2,h=1.6+2*eps);
+        usb_mounts() translate([0,0,-eps]) cylinder(d=montazni_prumer_desek,h=1.6+2*eps);
     }
 }
 
