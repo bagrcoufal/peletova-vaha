@@ -8,7 +8,7 @@ flowchart LR
     usb --> logic["+5 V z Nano"]
     logic --> hx["HX711"]
     logic --> hall["2× Hallův spínač"]
-    logic --> lcd["LCD TM162G a potenciometr"]
+    logic --> lcd["LCD TM162G"]
     snimac["Tenzometr 1 kg"] -->|"E+, E−, A+, A−"| hx
     hx -->|"DAT A0 · CLK A1"| nano
     hall -->|"D5 zavřeno · D7 otevřeno"| nano
@@ -43,7 +43,7 @@ Svazek od obou snímačů a serva přichyť k vnitřním tyčím M4. Mezi váže
 |---:|---|---|
 | 1 | VSS | GND |
 | 2 | VCC | +5 V |
-| 3 | VEE / VO | Jezdec potenciometru 10 kΩ |
+| 3 | VEE / VO | GND, ověřený pevný kontrast |
 | 4 | RS | D8 |
 | 5 | R/W | GND |
 | 6 | E | D9 |
@@ -54,7 +54,7 @@ Svazek od obou snímačů a serva přichyť k vnitřním tyčím M4. Mezi váže
 | 14 | DB7 | A2 |
 | 15–16 | Plošky podsvícení | Volné u ověřeného kusu |
 
-Při pohledu zepředu na ověřený TM162G se spodní lištou je fyzické pořadí pinů **zprava 15, 16, 1, 2, 3 až 14**. U jiného modulu ověř orientaci podle značení a výkresu. Krajní vývody potenciometru patří na GND a 5 V. [Výkres TM162G](https://datasheet4u.com/pdf/534323/tm162g.pdf)
+Při pohledu zepředu na ověřený TM162G se spodní lištou je fyzické pořadí pinů **zprava 15, 16, 1, 2, 3 až 14**. U jiného modulu ověř orientaci podle značení a výkresu. [Výkres TM162G](https://datasheet4u.com/pdf/534323/tm162g.pdf)
 
 | Nano | Tlačítko |
 |---|---|

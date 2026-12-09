@@ -33,7 +33,7 @@ U odpojovaných svazků označ pin 1 na desce i na kabelu. U J1 a J7 použij kon
 
 ## Pevný kontrast LCD
 
-V původním stolním zapojení nech potenciometr v poloze, ve které je LCD dobře čitelné. Při zapnutém LCD změř stejnosměrné napětí mezi pinem **3 (VO)** a **1 (GND)**. Pokud vyjde přibližně **0 V**, vypni napájení, odpoj potenciometr a vyzkoušej přímé spojení VO s GND. Pro finální montáž to uděláš izolovanou propojkou **N09–L09** na rubu pole. Ploška **M09** mezi nimi je **+5 V**. Pokud naměříš něco jiného než přibližně 0 V, nejdřív zaznamenej napětí pro návrh pevného zapojení.
+Stolní zkouška s konkrétním LCD TM162G potvrdila dobrou čitelnost po připojení pinu **3 (VO)** na pin **1 (GND)**. Ve finálním zapojení propoj na rubu pole izolovaným drátkem **N09–L09**. Ploška **M09** mezi nimi patří na **+5 V**.
 
 ## Signálové propojky
 
@@ -45,7 +45,7 @@ Propojky veď izolovanými vodiči na spodní straně. Při křížení vodičů
 | Hall zavřeno / otevřeno | H09–E04–E07 a I09–F04–J07 |
 | Servo PWM | W05–G04 |
 | Tlačítka D2 / D3 / D4 | S07–H04, T07–J04 a U07–K04 |
-| Kontrast VO | N09–L09, až po ověření, že při požadovaném kontrastu je VO blízko 0 V |
+| Kontrast VO | N09–L09 |
 | LCD RS / E / DB4 / DB5 / DB6 / DB7 | O09–L04, P09–M04, Q09–N04, R09–O04, S09–P04, T09–Q04 |
 
 - Připájej **R1 4,7 kΩ mezi E06–E07** a **R2 4,7 kΩ mezi J06–J07**. Každý odpor přitahuje jeden Hallův výstup k +5V_LOGIC.

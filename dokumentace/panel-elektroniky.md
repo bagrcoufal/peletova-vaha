@@ -42,7 +42,7 @@ Použij polarizované konektory s aretací. U J1 zvol typ a kontakty dimenzovan�
 
 Každý Hallův výstup má vlastní pull‑up 4,7 kΩ na +5V_LOGIC. U obou 3144 ověř pořadí vývodů konkrétního kusu. HX711 má DOUT na A0 a SCK na A1. Tenzometr připoj na E+, E−, A+ a A− přímo u HX711 přes odpojitelný J3; B+ a B− zůstanou volné. Vodiče A+/A− veď jako dvojici. Svazek serva veď opačnou stranou než analogový vstup HX711. Svazky přichyť k pevné části kazety a na přechodu z váženého rámu ponech volnou smyčku, která nepřenáší tah na váhu. [Datový list Allegro 3144](https://dratek.cz/docs/produkty/0/908/a3144eu.pdf)
 
-Na LCD spoj R/W přímo s GND. Pro pevný kontrast počítá návrh s propojkou VO na GND, až měřením ověříme přibližně 0 V na VO při dobře čitelném displeji. [Postup ověření](osazeni-pajiveho-pole.md#pevný-kontrast-lcd) Tři tlačítka spínají D2, D3 a D4 na GND. Pro fyzické pořadí vývodů použij známé [zapojení ověřeného TM162G](zapojeni.md#ověřený-test-panelu-s-tm162g). Podsvícení a DB0–DB3 zůstávají volné.
+Na LCD spoj R/W přímo s GND. Pro pevný kontrast propoj také pin 3 (VO) s GND. Dobrou čitelnost jsme ověřili na stolním zapojení. [Propojka na pájivém poli](osazeni-pajiveho-pole.md#pevný-kontrast-lcd) Tři tlačítka spínají D2, D3 a D4 na GND. Pro fyzické pořadí vývodů použij známé [zapojení ověřeného TM162G](zapojeni.md#ověřený-test-panelu-s-tm162g). Podsvícení a DB0–DB3 zůstávají volné.
 
 ## Pěti­stěnný box
 
