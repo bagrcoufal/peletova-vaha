@@ -1,6 +1,7 @@
 use <../Zdroje/primy-pohon/peletova-vaha-primy-pohon.scad>
 use <../Zdroje/polohovatelne-viko/polohovatelne-viko-64.scad>
 use <../Zdroje/otocna-redukce/otocna-redukce-64.scad>
+use <../Zdroje/elektro-box/elektro-box.scad>
 
 /* [Pohled] */
 plast = false;
@@ -24,8 +25,6 @@ vyska_tela_pod_ousky = 16.5;
 podlozka_hall = 0;
 
 /* [Rozpracovany bocni box] */
-sirka_boxu = 110;
-vyska_boxu = 62;
 hloubka_boxu = 45;
 servisni_vyrez = false;
 
@@ -245,46 +244,37 @@ module cable_routes() {
     cable([[axis,36,cell_plane+4],[axis,46,-101],[110,32,-99],[145,12,-81],[161,8,-66]],2.3);
 }
 
-module panel_box() {
-    difference() {
-        union() {
-            translate([panel_x,-sirka_boxu/2,panel_z-vyska_boxu/2])
-                cube([hloubka_boxu,sirka_boxu,vyska_boxu]);
-            translate([panel_x,-41,panel_z-40]) cube([3.2,82,80]);
-        }
-        translate([panel_x-0.1,-sirka_boxu/2+2.5,panel_z-vyska_boxu/2+2.5])
-            cube([hloubka_boxu-2.4,sirka_boxu-5,vyska_boxu-5]);
-        translate([panel_x+hloubka_boxu-3.5,-32,panel_z-2]) cube([4,64,16]);
-        for(y=[-26,0,26]) translate([panel_x+hloubka_boxu-3.5,y,panel_z-20])
-            rotate([0,90,0]) cylinder(d=12.3,h=4);
-        for(y=[-34,34],z=[-35.5,35.5]) translate([panel_x-0.1,y,panel_z+z])
-            rotate([0,90,0]) cylinder(d=3.4,h=3.4);
-        translate([panel_x+12,-5,panel_z-vyska_boxu/2-0.1]) cube([4,10,3.1]);
-    }
+module panel_coordinates() {
+    multmatrix([
+        [0,0,-1,panel_x+hloubka_boxu],
+        [1,0,0,0],
+        [0,1,0,panel_z],
+        [0,0,0,1]
+    ]) children();
 }
 
 module panel_boards() {
-    translate([panel_x+hloubka_boxu-6.2,-42,panel_z-12]) cube([1.6,84,38]);
+    translate([panel_x+hloubka_boxu-5.6,-61.5,panel_z-12.5]) cube([1.6,123,43]);
     translate([panel_x+20,-35,panel_z-24]) cube([1.6,70,50]);
     for(y=[-29,29],z=[-19,19])
         translate([panel_x+21.6,y,panel_z+z]) rotate([0,90,0]) ring(7,3.2,16);
 }
 
 module panel_parts() {
-    component("panel_box","#4b5565",box) panel_box();
+    component("panel_box","#4b5565",box)
+        panel_coordinates() panel_box_draft(hloubka_boxu);
     component("panel_boards","#27755f",box) panel_boards();
     component("panel_display","#8ba67b",box)
-        translate([panel_x+hloubka_boxu-4.8,-33,panel_z-3]) cube([4.5,66,18]);
+        panel_coordinates() panel_lcd_preview();
     component("panel_controls","#374151",box) {
-        for(y=[-26,0,26]) translate([panel_x+hloubka_boxu-10,y,panel_z-20])
-            rotate([0,90,0]) cylinder(d=11.8,h=12);
+        panel_coordinates() panel_buttons_preview();
         translate([panel_x+17,-28,panel_z-9]) cube([3,18,44]);
         translate([panel_x+17,4,panel_z+6]) cube([3,24,17]);
         for(y=[-25,-8,13])
             translate([panel_x+12,y,panel_z-22]) cube([8,10,7]);
     }
     component("panel_usb","#a2b3c2",box)
-        translate([panel_x+12.4,-4.6,panel_z-vyska_boxu/2]) cube([3.2,9.2,7]);
+        translate([panel_x+12.4,-4.6,panel_z-32]) cube([3.2,9.2,7]);
 }
 
 component("base","#64748b") base(fixed_cell);

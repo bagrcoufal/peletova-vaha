@@ -14,6 +14,7 @@ První zkoušky probíhají mimo hořák. Mechanické díly se tisknou z PLA a p
 - [Kompletní 3D sestava](3D%20tisk/3D%20sestava) obsahuje upravitelný model OpenSCAD a barevný GLB pro prohlížení dílů.
 - [Aktuální tiskové díly](3D%20tisk) zahrnují mechaniku, plášť, měrky a polohovatelné víko.
 - [Mechanika](3D%20tisk/Mechanika) obsahuje STL pro přímý pohon, včetně základny a držáku pro tenzometr s roztečí 64 mm mezi krajními otvory. Pohon používá hladkou hřídel Ø8 mm, dvě ložiska 688-2RS a polohové servo MG90S.
+- [Elektrobox](3D%20tisk/Elektrobox) obsahuje zkušební čelo pro zaměřené LCD a tlačítka.
 - [Polohovatelné víko Ø64 mm](3D%20tisk/Polohovatelné%20víko) má rozsah náklonu 0–20°.
 - [Zdroje OpenSCAD](3D%20tisk/Zdroje) a [starší varianty](3D%20tisk/Starší%20varianty) jsou v samostatných podsložkách.
 
