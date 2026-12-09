@@ -7,6 +7,7 @@ První zkoušky probíhají mimo hořák. Mechanické díly se tisknou z PLA a p
 ## Dokumentace
 
 - [Seznam součástek](dokumentace/seznam-soucastek.md)
+- [Osazení pájivého pole a přívod USB‑C](dokumentace/osazeni-pajiveho-pole.md)
 - [Schéma zapojení](dokumentace/zapojeni.md) pro Nano, HX711, servo, Hallovy snímače, LCD a tlačítka
 
 ## 3D tisk

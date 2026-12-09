@@ -346,11 +346,29 @@ module panel_usb_board_preview() {
     }
 }
 
+module perfboard_pad(column,row) {
+    // Mřížka A–X (indexy 0–23) a 01–10, viz dokumentace/osazeni-pajiveho-pole.md.
+    translate(pole_stred+[(column-11.5)*2.54,(row-5.5)*2.54,1.6]) children();
+}
+
+module perfboard_header(column,row,pins,vertical=false) {
+    perfboard_pad(column,row) rotate([0,0,vertical ? 90 : 0])
+        translate([-1.27,-1.27,0]) cube([pins*2.54,2.54,6]);
+}
+
 module panel_headers_preview() {
-    translate(pole_stred+[-28,8,1.6]) cube([23,3,6]);
-    translate(pole_stred+[5,8,1.6]) cube([22,3,6]);
-    translate(pole_stred+[-27,-10,1.6]) cube([39,3,6]);
-    translate(pole_stred+[1,-5,1.6]) cylinder(d=8,h=8);
+    perfboard_header(0,9,4); // J5 HX711
+    perfboard_header(5,9,5); // J2 Hall
+    perfboard_header(11,9,9); // J4 LCD
+    perfboard_header(0,4,8); // J6a Nano
+    perfboard_header(9,4,8); // J6b Nano
+    perfboard_header(17,7,4); // J8 tlačítka
+    perfboard_header(21,7,2,true); // JP1
+    perfboard_header(22,3,3,true); // J1 servo
+    perfboard_header(8,2,3); // P1 kontrast
+    perfboard_pad(19,2) translate([-3.5,-2.5,0]) cube([7,10.08,7.5]); // J7 USB-C, svorka
+    perfboard_pad(13,1.75) translate([0,0,3.8]) rotate([0,90,0])
+        cylinder(d=7.6,h=10); // Orientační obálka kondenzátoru C1 naležato
     translate(hx_stred+[-8,10,1.6]) cube([16,3,6]);
     translate(hx_stred+[-5.5,-13,1.6]) cube([11,3,6]);
     translate(hx_stred+[-5,-4,1.6]) cube([10,8,1.5]);
