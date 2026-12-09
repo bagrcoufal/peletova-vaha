@@ -1,6 +1,6 @@
 // Jednotky mm. Výchozí detail je výřez z boxu pro prohlížení.
 /* [Pohled] */
-dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,rozlozeni_elektroniky:Rozložení elektroniky,mustek_pajiveho_pole:Můstek pájivého pole,zkusebni_celo:Zkušební čelo pro tisk]
+dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,rozlozeni_elektroniky:Rozložení elektroniky,mustek_pajiveho_pole:Můstek pájivého pole,kolebka_nano:Kolébka Nano,zkusebni_celo:Zkušební čelo pro tisk]
 
 /* [Čelo] */
 lcd_sirka = 106;
@@ -35,8 +35,11 @@ hx711_roztec = 15;
 hx711_od_okraje = 5; // Střed otvorů od bližší krátké hrany.
 montazni_prumer_desek = 3; // LCD, USB-C, HX711 a pájivé pole.
 hx711_vodici_prumer = 2; // Předvrtání ve sloupku pro šroub M2,5.
-nano_sirka = 19;
-nano_vyska = 45;
+/* [Kolébka Nano V3.0] */
+nano_sirka = 18;
+nano_vyska = 43.2;
+nano_tloustka = 1.6;
+nano_vule = 0.45; // Celková montážní vůle přes šířku i délku desky.
 
 /* [Hidden] */
 
@@ -59,6 +62,13 @@ mustek_konec_y = celo_vyska/2-tloustka_bocnice-0.5;
 mustek_sroub_y = mustek_konec_y-2.5;
 hx_stred = [-50,-11,25];
 nano_stred = [50,5,26];
+nano_dosednuti = 7;
+nano_ram_tloustka = 2.6;
+nano_pul_sirka = (nano_sirka+nano_vule)/2;
+nano_pul_delka = (nano_vyska+nano_vule)/2;
+nano_sroub_x = 10.6;
+nano_sroub_roztec = 24;
+nano_vnejsi_okraj = nano_pul_sirka+3.1;
 
 module lcd_mounts() {
     for(x=[-lcd_roztec_x/2,lcd_roztec_x/2],y=[-lcd_roztec_y/2,lcd_roztec_y/2])
@@ -147,8 +157,11 @@ module panel_box_draft(depth=45) {
             usb_mount_bosses();
             hx711_supports();
             perfboard_bridge_anchors();
+            nano_box_anchors();
         }
         usb_openings();
+        nano_box_position() nano_screw_positions() translate([0,0,-6])
+            cylinder(d=2,h=6+eps);
         perfboard_bridge_ends() translate([0,0,-6])
             cylinder(d=2,h=6+eps);
         hx711_mounts() translate([0,0,-6])
@@ -267,8 +280,62 @@ module panel_hx_board_preview() {
     }
 }
 
+module nano_screw_positions() {
+    for(y=[-nano_sroub_roztec/2,nano_sroub_roztec/2])
+        translate([nano_sroub_x,y,0]) children();
+}
+
+module nano_box_position() {
+    translate(nano_stred-[0,0,nano_dosednuti]) children();
+}
+
+module nano_box_anchors() {
+    wall_x = celo_sirka/2-tloustka_bocnice-nano_stred[0]-nano_sroub_x;
+    nano_box_position() nano_screw_positions() translate([0,0,-7]) hull() {
+        cylinder(d=6,h=7);
+        translate([wall_x-0.8,-3,0]) cube([1,6,7]);
+    }
+}
+
+module nano_corner() {
+    clip_z = nano_dosednuti+nano_tloustka+0.25;
+    translate([nano_pul_sirka-1.6,nano_pul_delka-2.6,nano_ram_tloustka-eps])
+        cube([1.12,3.05,nano_dosednuti-nano_ram_tloustka+eps]);
+    translate([nano_pul_sirka-1.6,nano_pul_delka,nano_dosednuti-eps])
+        cube([1.25,1.3,1.35]);
+    translate([0,nano_pul_delka-0.65,0]) rotate([90,0,0])
+        linear_extrude(height=1.9)
+            polygon([
+                [nano_pul_sirka,nano_ram_tloustka-eps],
+                [nano_pul_sirka,clip_z],
+                [nano_pul_sirka-0.55,clip_z],
+                [nano_pul_sirka+0.05,clip_z+1.35],
+                [nano_pul_sirka+1.2,clip_z+1.35],
+                [nano_pul_sirka+1.2,nano_ram_tloustka-eps]
+            ]);
+}
+
+module nano_cradle() {
+    half_length = nano_pul_delka+1.65;
+    assert(nano_stred[0]+nano_vnejsi_okraj<celo_sirka/2-tloustka_bocnice,
+        "Kolébka se rozšířila až k bočnici boxu.");
+    difference() {
+        union() {
+            for(side=[-1,1]) {
+                scale([side,1,1]) translate([nano_pul_sirka-0.15,-half_length,0])
+                    cube([3.25,2*half_length,nano_ram_tloustka]);
+                scale([1,side,1]) translate([-nano_vnejsi_okraj,half_length-3.1,0])
+                    cube([2*nano_vnejsi_okraj,3.1,nano_ram_tloustka]);
+            }
+            for(x=[-1,1],y=[-1,1]) scale([x,y,1]) nano_corner();
+        }
+        nano_screw_positions() translate([0,0,-eps])
+            cylinder(d=2.8,h=nano_ram_tloustka+2*eps);
+    }
+}
+
 module panel_nano_board_preview() {
-    pcb_outline(nano_stred,nano_sirka,nano_vyska);
+    pcb_outline(nano_stred,nano_sirka,nano_vyska,nano_tloustka);
 }
 
 module panel_usb_board_preview() {
@@ -303,6 +370,7 @@ module panel_electronics_layout() {
     color("#c1c9d1") panel_perfboard_bridges();
     color("#43865d") panel_perfboard_preview();
     color("#35674c") panel_hx_board_preview();
+    color("#c1c9d1") nano_box_position() nano_cradle();
     color("#3d6c9e") panel_nano_board_preview();
     color("#ad463e") panel_usb_board_preview();
     color("#323f4e") panel_headers_preview();
@@ -325,3 +393,4 @@ if(dil=="zkusebni_celo") panel_face();
 if(dil=="navrh_boxu") panel_box_draft();
 if(dil=="rozlozeni_elektroniky") panel_electronics_layout();
 if(dil=="mustek_pajiveho_pole") perfboard_bridge();
+if(dil=="kolebka_nano") nano_cradle();

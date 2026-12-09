@@ -23,3 +23,10 @@ HX711 má zaměřený obrys **21 × 34 mm** a rozteč otvorů **15 mm** napří�
 
 
 Pájivé pole má obrys **70 × 30 mm**, rozteč otvorů **66 × 26 mm** a průchozí otvory **Ø3 mm**. Tisknou se dva stejné [můstky](mustek-pajiveho-pole.stl), širokou stranou naplocho. Můstky se uchycují do boxu přes průchozí Ø2,8 mm. Deska nad nimi dosedá na čtyři distanční výstupky, které ponechávají 2 mm pro spodní pájené vývody. Do slepých otvorů Ø2 mm v můstcích a v boxu se při zkoušce použijí šrouby M2,5. Délku šroubů zvol podle tloušťky dílů a hloubky otvorů.
+
+
+## Kolébka Nano V3.0
+
+[Kolébku](kolebka-nano-v3.stl) vytiskni naplocho se západkami vzhůru. V návrhu boxu má vlastní dvojici kotev na pravé bočnici. Otvory v kolébce mají **Ø2,8 mm**, rozteč **24 mm** a počítají se šrouby M2,5. Připevni kolébku k boxu a potom do ní opatrně usaď Nano konektorem mini‑USB dolů. Čtyři západky drží desku za rohy. Uprostřed je otvor pro pájené kolíky.
+
+Návrh používá referenční desku Nano V3.0 **43,2 × 18 × 1,6 mm** a celkovou vůli **0,45 mm** v šířce i délce. Před finálním tiskem ověř lícování na vlastním Nano a prostor pro nasazený mini‑USB kabel. [Náhled kolébky](kolebka-nano-v3.png) · [Mechanický výkres Arduino Nano](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf#page=11)
