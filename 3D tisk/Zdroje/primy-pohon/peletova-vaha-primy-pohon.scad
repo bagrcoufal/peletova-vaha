@@ -227,13 +227,13 @@ module servo_bridge() {
         drill(posts,4.4,-eps,5+2*eps);
     }
 }
-module saddle() {
+module saddle(mounts=cell_free) {
     difference() {
         union() {
-            span(cell_free[0],cell_free[1],19,19,6);
+            span(mounts[0],mounts[1],19,19,6);
             for(p=posts) span([axis_x,-27],p,19,9,6);
         }
-        drill(cell_free,cell_free_clearance,-eps,6+2*eps);
+        drill(mounts,cell_free_clearance,-eps,6+2*eps);
         drill(posts,4.4,-eps,6+2*eps);
         translate([axis_x-7,-9,-eps]) cube([14,29,6+2*eps]);
     }
@@ -274,7 +274,7 @@ module hall_holder() {
         translate([-2.3,-4.5,28]) cube([4.6,9,2+eps]);
     }
 }
-module base() {
+module base(mounts=cell_fixed) {
     difference() {
         union() {
             translate([0,0,base_z-6]) lid_profile(6);
@@ -283,7 +283,7 @@ module base() {
         cyl(z=base_z-6-eps,d=hose_od-2*wall,h=6+2*eps);
         drill(tail_screws,3.5,base_z-6-eps,6+2*eps);
         drill(tie,5.6,base_z-6-eps,6+2*eps);
-        drill(cell_fixed,cell_fixed_clearance,base_z-6-eps,cell_fixed_z-base_z+6+2*eps);
+        drill(mounts,cell_fixed_clearance,base_z-6-eps,cell_fixed_z-base_z+6+2*eps);
     }
 }
 module tail() {
