@@ -9,7 +9,7 @@
 | Rozteč středů sloupků | 115 × 37 mm |
 | Dosedací rovina LCD | 4 mm za vnějším lícem |
 | Přesah LCD | 1 mm před čelem při vzdálenosti 5 mm mezi lícem LCD a dosedací rovinou |
-| Tlačítka v řadě | 3 otvory Ø12,3 mm, sousední středy 32 mm |
+| Tlačítka v řadě | 3 otvory Ø11,8 mm podle nastavení 11,5 + 0,3 mm, sousední středy 32 mm |
 | Slepé otvory sloupků | Zkušební vodicí Ø2 mm, podle skutečných šroubů |
 
-[Model OpenSCAD](../Zdroje/elektro-box/elektro-box.scad) umí zobrazit zkušební čelo nebo koncept pěti­stěnného boxu o hloubce 45 mm. Otvory USB‑C a úchyty pájivého pole se doplní po změření dílů. K finálnímu návrhu zbývá ověřit průměr šroubů a obrys zadní části LCD, délku závitu a prostor pro koncovky tlačítek, rozteč otvorů pájivého pole a rozměry USB‑C modulu. [Původní návrh zapojení](../../dokumentace/panel-elektroniky.md)
+[Model OpenSCAD](../Zdroje/elektro-box/elektro-box.scad) umí zobrazit zkušební čelo nebo koncept pěti­stěnného boxu o hloubce 45 mm. Koncept obsahuje držák USB‑C na spodní straně s roztečí 16,5 mm. Středy vodicích otvorů leží 3,5 mm od vnějšího líce spodní stěny ve směru zasunutí zástrčky. Konektor přečnívá přes hranu desky o 1,5 mm, takže je pod hranou desky odlehčení. Výřez 9,6 × 4,0 mm, výška jeho osy vůči desce a vodicí otvory Ø2 mm jsou zkušební hodnoty. Úchyty pájivého pole se doplní po změření dílu. K finálnímu návrhu zbývá ověřit průměr šroubů a obrys zadní části LCD, délku závitu a prostor pro koncovky tlačítek, rozteč otvorů pájivého pole a rozměry USB‑C modulu. [Původní návrh zapojení](../../dokumentace/panel-elektroniky.md)

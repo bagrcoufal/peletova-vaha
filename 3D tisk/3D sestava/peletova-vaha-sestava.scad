@@ -274,7 +274,7 @@ module panel_parts() {
             translate([panel_x+12,y,panel_z-22]) cube([8,10,7]);
     }
     component("panel_usb","#a2b3c2",box)
-        translate([panel_x+12.4,-4.6,panel_z-32]) cube([3.2,9.2,7]);
+        panel_coordinates() panel_usb_preview();
 }
 
 component("base","#64748b") base(fixed_cell);
