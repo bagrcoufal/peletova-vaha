@@ -32,9 +32,10 @@ hub_length = 8;
 column_height = 26;
 column_top = rotor_top-rotor_thick-hub_length-0.60;
 column_base = column_top-column_height;
-servo_z = -59;
-dog_z = -51;
-dog_base_h = 5.75;
+dog_z = -53;
+servo_z = dog_z+1.7-12.5-5; // Spodek příčky pro změřenou páku MG90S.
+dog_base_h = 7.75;
+dog_setscrew_z = 5.7;
 dog_stem_h = 4.5;
 horn_slot_width = 6.0;
 horn_slot_depth = 2.4;
@@ -54,6 +55,8 @@ cell_free = [[axis_x, -(cell_mount_spacing+cell_pair_pitch)/2],
 cell_fixed = [[axis_x, (cell_mount_spacing-cell_pair_pitch)/2],
               [axis_x, (cell_mount_spacing+cell_pair_pitch)/2]];
 eps = 0.02;
+function dog_mount_z() = dog_z;
+function dog_setscrew_offset() = dog_setscrew_z;
 function sensor_point(angle) = [axis_x+72*cos(angle), 72*sin(angle)];
 
 module cyl(x=0,y=0,z=0,d=10,h=1) {
@@ -248,7 +251,7 @@ module dog() {
         cyl(z=shaft_socket_floor,d=shaft_bore,h=dog_base_h+dog_stem_h+eps);
         translate([-horn_slot_width/2,-12,-eps])
             cube([horn_slot_width,24,horn_slot_depth+eps]);
-        side_setscrew(0,3.8);
+        side_setscrew(0,dog_setscrew_z);
     }
 }
 module horn_gauge() {
@@ -364,6 +367,10 @@ module enclosure() {
     translate([0,0,base_z]) shell(seam_z-base_z);
     translate([0,0,seam_z]) shell(top_z-seam_z);
 }
+module servo_body_preview() {
+    translate([axis_x-servo_body_width/2,-servo_axis_from_end,servo_z+5-16.5])
+        cube([servo_body_width,servo_body_length,18.75]);
+}
 module drive_detail() {
     color("gold") drive_frame();
     color("royalblue") spin(rotor_angle);
@@ -375,8 +382,7 @@ module drive_detail() {
             cube([12.7,cell_body_length,12.7]);
     }
     color("royalblue") translate([axis_x,0,dog_z]) rotate([0,0,rotor_angle]) dog();
-    color("darkblue") translate([axis_x-servo_body_width/2,-servo_axis_from_end,-81])
-        cube([servo_body_width,servo_body_length,28.5]);
+    color("darkblue") servo_body_preview();
     color("orange")
         for (a=[0,-open_angle]) {
             p=sensor_point(a);

@@ -70,6 +70,10 @@ MONTÁŽ PŘÍMÉHO POHONU
    zajisti stavěcím šroubem M3 v horním náboji kotouče a
    ve spodní spojce. Dvě malé plošky na ocelové hřídeli
    zlepší jistotu záběru stavěcích šroubů.
+   Aktualizovaná spojka dog má osu stavěcího šroubu 5,7 mm
+   nad spodkem. Hřídel 44–45 mm ponech, plošku u spodního konce
+   ustav proti novému otvoru. Poloha příčky serva je v sestavě
+   o 2 mm níž. Při montáži ji dolaď podle skutečné axiální vůle.
 4. Příčka je pro změřené MG90S s tělem 22,25 × 12,2 mm.
    Otvor má 22,85 × 12,8 mm, dvojice otvorů Ø 2,4 mm pro M2
    má rozteč 27 mm. V modelu jsou ouška souměrná vůči tělu.

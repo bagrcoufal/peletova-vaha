@@ -38,7 +38,7 @@ seam_plane = -22;
 saddle_plane = -83;
 cell_plane = -99;
 rotor_plane = -4.65;
-drive_plane = -51;
+drive_plane = dog_mount_z();
 bearing_top = -13.25;
 bearing_bottom = bearing_top-26;
 bridge_plane = bearing_bottom-5;
@@ -191,9 +191,9 @@ module bearing_seals() {
 }
 
 module set_screws() {
-    for(z=[drive_plane+3.8,rotor_plane-4])
-        translate([axis,0,z]) rotate([0,0,otevreni]) translate([7,0,0])
-            rotate([0,90,0]) cylinder(d=3,h=4);
+    for(z=[drive_plane+dog_setscrew_offset(),rotor_plane-4])
+        translate([axis,0,z]) rotate([0,0,otevreni]) translate([4,0,0])
+            rotate([0,90,0]) cylinder(d=3,h=6.9);
 }
 
 module servo_case() {

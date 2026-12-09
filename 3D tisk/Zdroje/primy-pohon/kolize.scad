@@ -1,5 +1,4 @@
 include <peletova-vaha-primy-pohon.scad>
-module servo_dummy() { translate([axis_x-6.1,-6,-81]) cube([12.2,22.8,28.5]); }
 module fixed_path() {
     enclosure();
     translate([0,0,base_z]) chute();
@@ -14,7 +13,7 @@ module weighed_stationary() {
         translate([p[0],p[1],column_base]) hall_holder();
     }
     drill([[axis_x,-10.5],[axis_x,10.5]],6.2,column_base-5-0.35,0.35);
-    servo_dummy();
+    servo_body_preview();
 }
 module coupler(a) { translate([axis_x,0,dog_z]) rotate([0,0,a]) dog(); }
 union() {
