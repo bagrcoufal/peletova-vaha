@@ -6,7 +6,10 @@ socket_allowance = 0.8;
 bearing_seat = 16.15;
 bearing_depth = 5.05;
 shaft_bore = 8.25;
-servo_slot_width = 13.8;
+servo_body_length = 22.25;
+servo_body_width = 12.2;
+servo_axis_from_end = 5.5;
+servo_mount_spacing = 27;
 magnet_od = 10;
 magnet_thickness = 2;
 cell_pair_pitch = 15; // Rozteč uvnitř jedné dvojice otvorů.
@@ -33,8 +36,8 @@ servo_z = -59;
 dog_z = -51;
 dog_base_h = 5.75;
 dog_stem_h = 4.5;
-horn_slot_width = 5.6; // Zmer skutecnou primou paku serva, pridej cca 0.4 mm.
-horn_slot_depth = 2.75;
+horn_slot_width = 6.0;
+horn_slot_depth = 2.4;
 shaft_socket_floor = 3.1;
 base_z = -108;
 cell_fixed_z = -99;
@@ -203,11 +206,11 @@ module center_carrier() {
         }
     }
 }
-module servo_slot(y) {
-    hull()
-        drill([[axis_x,y-3],[axis_x,y+3]],2.5,-eps,5+2*eps);
-}
 module servo_bridge() {
+    body_clearance = 0.6;
+    body_center_y = servo_body_length/2-servo_axis_from_end;
+    slot_width = servo_body_width+body_clearance;
+    slot_length = servo_body_length+body_clearance;
     difference() {
         union() {
             translate([axis_x-10,-24,0]) cube([21,55,5]);
@@ -216,9 +219,11 @@ module servo_bridge() {
             span([axis_x,-20],posts[2],12,9,5);
             span([axis_x,25],posts[3],12,9,5);
         }
-        translate([axis_x-servo_slot_width/2,-11,-eps]) cube([servo_slot_width,31,5+2*eps]);
-        servo_slot(-19);
-        servo_slot(26);
+        translate([axis_x-slot_width/2,body_center_y-slot_length/2,-eps])
+            cube([slot_width,slot_length,5+2*eps]);
+        // Ouška jsou v modelu souměrná vůči středu těla serva.
+        for(side=[-1,1])
+            cyl(axis_x,body_center_y+side*servo_mount_spacing/2,-eps,2.4,5+2*eps);
         drill(posts,4.4,-eps,5+2*eps);
     }
 }
@@ -250,9 +255,9 @@ module horn_gauge() {
     difference() {
         translate([-15,-8,0]) cube([30,16,5.75]);
         for(i=[-1,1]) {
-            width=horn_slot_width+(i>0 ? 0.4 : 0);
+            width=i>0 ? 6.0 : 5.6;
             translate([i*7-width/2,-9,-eps])
-                cube([width,18,horn_slot_depth+eps]);
+                cube([width,18,2.75+eps]);
         }
     }
 }
@@ -351,7 +356,8 @@ module drive_detail() {
             cube([12.7,cell_body_length,12.7]);
     }
     color("royalblue") translate([axis_x,0,dog_z]) rotate([0,0,rotor_angle]) dog();
-    color("darkblue") translate([axis_x-6.1,-6,-81]) cube([12.2,22.8,28.5]);
+    color("darkblue") translate([axis_x-servo_body_width/2,-servo_axis_from_end,-81])
+        cube([servo_body_width,servo_body_length,28.5]);
     color("orange")
         for (a=[0,-open_angle]) {
             p=sensor_point(a);

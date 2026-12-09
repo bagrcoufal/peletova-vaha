@@ -70,11 +70,14 @@ MONTÁŽ PŘÍMÉHO POHONU
    zajisti stavěcím šroubem M3 v horním náboji kotouče a
    ve spodní spojce. Dvě malé plošky na ocelové hřídeli
    zlepší jistotu záběru stavěcích šroubů.
-4. Na servo připevni rovnou původní páku, nejlépe se dvěma
-   protilehlými rameny. Změř šířku místa, které se zasune
-   do spojky. Měrka horn_gauge má výchozí drážky 5,6 a 6,0 mm.
-   Pokud nesedí, změň v OpenSCAD parametr horn_slot_width
-   podle naměřené šířky a zkušebního výtisku.
+4. Příčka je pro změřené MG90S s tělem 22,25 × 12,2 mm.
+   Otvor má 22,85 × 12,8 mm, dvojice otvorů Ø 2,4 mm pro M2
+   má rozteč 27 mm. V modelu jsou ouška souměrná vůči tělu.
+   Výstupní osa serva je 5,5 mm od bližší krátké strany těla.
+   Nasaď původní rovnou páku se dvěma protilehlými rameny.
+   Spojka dog má pro raménko široké 5,5 mm a silné 2 mm
+   drážku 6,0 × 2,4 mm. Pokud kulatý střed či hlava šroubku
+   vyčnívá směrem do spojky, ověř před montáží jeho vůli.
 5. Posuň příčku serva na stávajících tyčích M4, aby páka
    zapadla do drážky spojky, měla axiální vůli a nezvedala
    hřídel. Tělo serva nesmí dosedat na tenzometr. Spojka
