@@ -14,14 +14,14 @@ flowchart LR
     logic --> nano["Nano · pin 5V"]
     logic --> hx["HX711 · pin VCC"]
     logic --> hall["J2 · 2× Hall 3144"]
-    logic --> panel["J4 · LCD a kontrast"]
+    logic --> panel["J4 · LCD"]
     nano -->|D6| servo
     hall -->|D5 a D7| nano
     hx -->|A0 a A1| nano
     cell["J3 · Tenzometr"] --- hx
 ```
 
-- Použij pevný režim **5 V** a zdroj, který na použitém portu při 5 V deklaruje **3 A**. Pro USB‑C ↔ USB‑C použij vstupní modul s vlastním odporem 5,1 kΩ z CC1 na GND a druhým z CC2 na GND. Zásuvku přišroubuj k boxu nebo uchyť na samostatný šroubovaný držák. [Zapojení 5V vstupu USB‑C podle TI](https://www.ti.com/lit/an/slvafm6/slvafm6.pdf)
+- Použij pevný režim **5 V** a zdroj, který na použitém portu při 5 V deklaruje **3 A**. Pro USB‑C ↔ USB‑C použij vstupní modul s vlastním odporem 5,1 kΩ z CC1 na GND a druhým z CC2 na GND. U použitého modulu jsou odpory CC osazené. Zásuvku přišroubuj k boxu nebo uchyť na samostatný šroubovaný držák. [Zapojení 5V vstupu USB‑C podle TI](https://www.ti.com/lit/an/slvafm6/slvafm6.pdf)
 - Rozděl +5 V a GND hned za USB‑C. Napájení serva veď krátkou dvojicí vodičů přibližně 0,34 mm² na J1. Pro jeho proud použij vodičové propojky i na pájivém poli. Na J1 dej paralelně mezi +5 V a GND elektrolyt **470–1000 µF / min. 10 V** a keramiku **100 nF**. Zkontroluj polaritu elektrolytu. Na větvi logiky dej k HX711 **100 nF + 10 µF**.
 - Logickou větev přiveď na **pin 5V** klasického Nano V3.0. Servo i logika mají společnou GND, každý napájecí návrat vede samostatně k USB‑C. [Napájení klasického Nano](https://store.arduino.cc/arduino-nano)
 - **Provoz** používá zasunutou JP1. **Programování** začni odpojením externího USB‑C a J1, poté vyjmi JP1 a připoj mini‑USB Nano k počítači. Nano přes svůj pin 5V napájí pouze větev logiky. Po odpojení mini‑USB vrať JP1 na místo a připoj J1 a USB‑C. Na desce označ JP1 i obě větve +5 V.
@@ -42,7 +42,7 @@ Použij polarizované konektory s aretací. U J1 zvol typ a kontakty dimenzovan�
 
 Každý Hallův výstup má vlastní pull‑up 4,7 kΩ na +5V_LOGIC. U obou 3144 ověř pořadí vývodů konkrétního kusu. HX711 má DOUT na A0 a SCK na A1. Tenzometr připoj na E+, E−, A+ a A− přímo u HX711 přes odpojitelný J3; B+ a B− zůstanou volné. Vodiče A+/A− veď jako dvojici. Svazek serva veď opačnou stranou než analogový vstup HX711. Svazky přichyť k pevné části kazety a na přechodu z váženého rámu ponech volnou smyčku, která nepřenáší tah na váhu. [Datový list Allegro 3144](https://dratek.cz/docs/produkty/0/908/a3144eu.pdf)
 
-Na LCD spoj R/W přímo s GND. VO jde na jezdec 10kΩ potenciometru, jeho kraje na +5V_LOGIC a GND. Tři tlačítka spínají D2, D3 a D4 na GND. Pro fyzické pořadí vývodů použij známé [zapojení ověřeného TM162G](zapojeni.md#ověřený-test-panelu-s-tm162g). Podsvícení a DB0–DB3 zůstávají volné.
+Na LCD spoj R/W přímo s GND. Pro pevný kontrast počítá návrh s propojkou VO na GND, až měřením ověříme přibližně 0 V na VO při dobře čitelném displeji. [Postup ověření](osazeni-pajiveho-pole.md#pevný-kontrast-lcd) Tři tlačítka spínají D2, D3 a D4 na GND. Pro fyzické pořadí vývodů použij známé [zapojení ověřeného TM162G](zapojeni.md#ověřený-test-panelu-s-tm162g). Podsvícení a DB0–DB3 zůstávají volné.
 
 ## Pěti­stěnný box
 

@@ -365,7 +365,6 @@ module panel_headers_preview() {
     perfboard_header(17,7,4); // J8 tlačítka
     perfboard_header(21,7,2,true); // JP1
     perfboard_header(22,3,3,true); // J1 servo
-    perfboard_header(8,2,3); // P1 kontrast
     perfboard_pad(19,2) translate([-3.5,-2.5,0]) cube([7,10.08,7.5]); // J7 USB-C, svorka
     perfboard_pad(13,1.75) translate([0,0,3.8]) rotate([0,90,0])
         cylinder(d=7.6,h=10); // Orientační obálka kondenzátoru C1 naležato
