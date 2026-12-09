@@ -3,7 +3,7 @@ VÁHA PELET · STL PRO STOLNÍ PROTOTYP
 Mechanika
 Základna base-10mm.stl a držák saddle-10mm.stl jsou pro tenzometr
 s roztečí 64 mm mezi krajními otvory. Servo_bridge a dog jsou
-upravené pro změřené MG90S. Držák hall_holder vytiskni dvakrát.
+upravené pro změřené MG90S. Držák hall_holder vytiskni dvakrát. Příchytku chute_clip vytiskni třikrát.
 
 Polohovatelné víko
 Tiskni 1× lid, 1× integrated_lower_wedge, 1× upper_wedge,

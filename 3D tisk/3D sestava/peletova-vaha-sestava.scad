@@ -108,8 +108,13 @@ module inner_fasteners() {
 module outer_fasteners() {
     for(p=ties) translate([p[0],p[1],-123])
         rod_with_fittings(5,205,[3,top_plane+6+123]);
-    for(p=tail_fixings) translate([p[0],p[1],base_plane-13])
-        screw(3,12,5.8,2);
+    for(p=tail_fixings) {
+        translate([p[0],p[1],base_plane-13]) screw(3,25,5.8,2);
+        translate([p[0],p[1],base_plane+6]) {
+            ring(7,3.2,0.5);
+            translate([0,0,0.5]) nut(3);
+        }
+    }
 }
 
 module shroud_lower() {
@@ -280,6 +285,7 @@ module panel_parts() {
 component("base","#64748b") base(fixed_cell);
 component("tail","#64748b") translate([0,0,base_plane-6]) rotate([180,0,0]) tail();
 component("chute","#91adc5") translate([0,0,base_plane]) chute();
+component("chute_clips","#dc9543") translate([0,0,base_plane]) chute_clips();
 component("bowl","#d99b48") bowl_deck();
 component("rotor","#4876c6") rotor_aligned() translate([0,0,rotor_plane]) rotor();
 component("magnet","#b76d57")

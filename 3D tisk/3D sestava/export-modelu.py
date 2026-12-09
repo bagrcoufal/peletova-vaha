@@ -14,6 +14,7 @@ PARTS = {
     "base": "Dno",
     "tail": "Výstupní nátrubek",
     "chute": "Vnitřní svod",
+    "chute_clips": "Tři příchytky svodu",
     "bowl": "Vážicí miska",
     "rotor": "Otočný kotouč",
     "magnet": "Magnet Ø10 × 2",

@@ -89,6 +89,16 @@ MONTÁŽ PŘÍMÉHO POHONU
    krajní pulzy serva a ověř oba Hallovy snímače. Po výměně
    dílů znovu zkalibruj váhu. Firmware pro Nano se nemění.
 
+UCHYCENÍ VNITŘNÍHO SVODU
+Vytiskni 3× chute_clip.stl. Spodní nátrubek tail nasaď zespodu,
+vnitřní svod chute polož shora a vystřeď podle výsypu. Použij
+tři průchozí M3 × 25 mm vedené zespodu přes tail a base. Zevnitř
+pod každou podložku a matici nasaď příchytku stupínkem k ose
+svodu. Stupínek přitlačí okraj 3mm patky svodu k základně.
+Všechny tři matice nejdřív přitáhni volně, vystřeď svod a potom
+dotáhni rukou. Ověř hladkou návaznost vnitřních ploch a vůli
+svodu od váženého rámu a kotouče.
+
 První zkoušky patří na stůl mimo hořák. Digitální kontrola
 vůle nenahrazuje ověření vytištěné spojky, páky a měření
 s peletami.

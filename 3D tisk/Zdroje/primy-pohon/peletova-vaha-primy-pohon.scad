@@ -1,5 +1,5 @@
 // Jednotky mm. ASA sestava pro studenou zkoušku mimo hořák.
-part = "assembly"; // [assembly,cutaway,drive_detail,inlet,bowl_deck,rotor,center_carrier,servo_bridge,saddle,dog,horn_gauge,hall_holder,base,chute,tail,upper_shell,lower_shell,fit_gauge,bearing_coupon]
+part = "assembly"; // [assembly,cutaway,drive_detail,inlet,bowl_deck,rotor,center_carrier,servo_bridge,saddle,dog,horn_gauge,hall_holder,base,chute,chute_clip,tail,upper_shell,lower_shell,fit_gauge,bearing_coupon]
 auger_od = 64;
 hose_od = 64;
 socket_allowance = 0.8;
@@ -307,6 +307,25 @@ module chute() {
         translate([0,0,h-2]) cylinder(d1=hose_od-2*wall,d2=hose_od-2*wall+2,h=2+eps);
     }
 }
+module chute_clip() {
+    // M3 je v počátku, výstupek v záporném X míří k ose svodu.
+    difference() {
+        hull() {
+            cyl(d=9,h=6);
+            cyl(4.3,0,d=3,h=6);
+            cyl(-4.4,0,d=3.6,h=6);
+        }
+        translate([-7,-5,-eps]) cube([4,10,3+eps]);
+        cyl(z=-eps,d=3.4,h=6+2*eps);
+    }
+}
+
+module chute_clips() {
+    for(p=tail_screws)
+        translate([p[0],p[1],0])
+            rotate([0,0,atan2(p[1],p[0])]) chute_clip();
+}
+
 module fit_gauge() {
     difference() {
         union() {
@@ -369,6 +388,7 @@ module assembly(cut=false) {
     color("slategray") base();
     color("slategray") translate([0,0,base_z-6]) rotate([180,0,0]) tail();
     color("lightsteelblue") translate([0,0,base_z]) chute();
+    color("darkorange") translate([0,0,base_z]) chute_clips();
     color("lightsteelblue") render()
         if(cut) intersection() {
             enclosure();
@@ -392,6 +412,7 @@ if(part=="horn_gauge") horn_gauge();
 if(part=="hall_holder") hall_holder();
 if(part=="base") translate([0,0,-base_z+6]) base();
 if(part=="chute") chute();
+if(part=="chute_clip") translate([0,0,6]) rotate([180,0,0]) chute_clip();
 if(part=="tail") tail();
 if(part=="upper_shell") shell(top_z-seam_z);
 if(part=="lower_shell") shell(seam_z-base_z);
