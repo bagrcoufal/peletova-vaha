@@ -19,6 +19,9 @@ nebo sklon roviny čela příruby od vodorovné. U šroubované příruby
 přizpůsob horní koncovku podle skutečné rozteče šroubů.
 
 TISK A SPOJOVACÍ MATERIÁL
+Díly upper_wedge, pilot_ring a clamp_half jsou ve složce
+Polohovatelné víko. Zdroj je ve Zdroje/otocna-redukce.
+
 1× lower_wedge.stl          Spodní klín s čepem Ø 64 mm
 1× upper_wedge.stl          Horní klín s objímkou Ø 64,8 mm
 1× pilot_ring.stl           Středicí prstenec mezi klíny

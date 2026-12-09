@@ -13,6 +13,9 @@ vůči výsypu. Otočení o 120° otvory zcela oddělí.
 Objímka může mít po tisku jiný rozměr podle profilu ASA.
 
 STL DÍLY
+Tento návod popisuje původní kazetu. Aktuální sestavu najdeš
+v návodu Montáž pohonu.txt a v seznamu Před tiskem.txt.
+
 fit_gauge.stl       Měrka horního a dolního napojení
 bearing_coupon.stl  Zkouška sedel ložisek, menší Ø 16,15 mm
                     a větší Ø 16,35 mm ve výchozím modelu

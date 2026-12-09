@@ -32,4 +32,4 @@
 | dle snímače | Upevňovací šrouby a distanční podložky pro tenzometr | Závity a délky ověř na zakoupeném kusu. Oba konce nosníku musí být mechanicky nezávislé. |
 | 1 sada | STL pro přímý pohon | PLA pro zkoušku mimo hořák. Stojánek `hall_holder` vytiskni dvakrát. |
 
-Pro první test se bez pláště používají `base`, `saddle`, `bowl_deck`, `center_carrier`, `rotor`, `servo_bridge`, `dog`, dva stojánky Hallových snímačů a podle potřeby `chute`. Pro pozdější kompletaci pláště jsou v sadě připravené otvory pro čtyři vnější tyče M5 o délce přibližně 205 mm. [Montáž přímého pohonu](../mechanika/primy-pohon/Montaz-zjednoduseneho-pohonu.txt)
+Pro první test se bez pláště používají `base-10mm`, `saddle-10mm`, `bowl_deck`, `center_carrier`, `rotor`, `servo_bridge`, `dog`, dva stojánky Hallových snímačů a podle potřeby `chute`. Pro pozdější kompletaci pláště jsou v sadě připravené otvory pro čtyři vnější tyče M5 o délce přibližně 205 mm. [Montáž přímého pohonu](../3D%20tisk/Montáž%20pohonu.txt)

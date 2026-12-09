@@ -9,13 +9,12 @@ První zkoušky probíhají mimo hořák. Mechanické díly se tisknou z PLA a p
 - [Seznam součástek](dokumentace/seznam-soucastek.md)
 - [Schéma zapojení](dokumentace/zapojeni.md) pro Nano, HX711, servo, Hallovy snímače, LCD a tlačítka
 
-## Mechanika
+## 3D tisk
 
-- [Přímý pohon](mechanika/primy-pohon) obsahuje zdroj OpenSCAD, 16 STL a montážní podklady. Používá hladkou hřídel Ø8 mm, dvě ložiska 688-2RS a polohové servo MG90S 180°.
-- [Horní víko s polohovatelným nátrubkem Ø64 mm](mechanika/polohovatelne-viko) je přímo kompatibilní s horním pláštěm kazety. Rozsah náklonu je 0–20°.
-- [Otočná redukce Ø64 mm](mechanika/otocna-redukce) je samostatný návrh pro nastavení sklonu vstupu v rozsahu 0–20°.
-- [Rozpracované STL pro snímač s roztečí 10 mm](mechanika/rozpracovane/uchyceni-10mm) obsahují alternativní základnu a držák. Montáž na konkrétní snímač čeká na ověření.
-- Před tiskem základny a držáku ověř rozteč závitů na váhovém snímači. Aktuální model má rozteč 15 mm. U vybraného 1kg snímače prodejce uvádí 10 mm.
+- [Aktuální tiskové díly](3D%20tisk) zahrnují mechaniku, plášť, měrky a polohovatelné víko.
+- [Mechanika](3D%20tisk/Mechanika) obsahuje STL pro přímý pohon, včetně základny a držáku pro tenzometr s roztečí 64 mm mezi krajními otvory. Pohon používá hladkou hřídel Ø8 mm, dvě ložiska 688-2RS a polohové servo MG90S.
+- [Polohovatelné víko Ø64 mm](3D%20tisk/Polohovatelné%20víko) má rozsah náklonu 0–20°.
+- [Zdroje OpenSCAD](3D%20tisk/Zdroje) a [starší varianty](3D%20tisk/Starší%20varianty) jsou v samostatných podsložkách.
 
 ## Firmware
 
