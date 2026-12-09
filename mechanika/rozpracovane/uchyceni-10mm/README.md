@@ -4,8 +4,10 @@ Sada obsahuje jen upravenou základnu a držák měřicího konce tenzometru. Jd
 
 | Rozměr | Hodnota v tomto návrhu |
 |---|---:|
+| Celková délka těla tenzometru | 75 mm podle měření |
 | Rozteč uvnitř každé dvojice | 10 mm |
 | Rozteč mezi středy obou dvojic | 54 mm |
+| Vzdálenost mezi středy vnitřních otvorů | 44 mm podle měření |
 | Vzdálenost mezi středy krajních otvorů | 64 mm podle měření |
 | Průchozí otvory v základně | Ø5,5 mm |
 | Průchozí otvory v držáku | Ø4,5 mm |

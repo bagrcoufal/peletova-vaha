@@ -11,6 +11,7 @@ magnet_od = 10;
 magnet_thickness = 2;
 cell_pair_pitch = 15; // Rozteč uvnitř jedné dvojice otvorů.
 cell_mount_spacing = 55; // Rozteč mezi středy obou dvojic.
+cell_body_length = 75; // Změřená délka těla pro náhled sestavy.
 cell_free_clearance = 4.5;
 cell_fixed_clearance = 5.5;
 rotor_angle = 0; // 0 zavřeno, 120 otevřeno
@@ -346,7 +347,8 @@ module drive_detail() {
         cyl(axis_x,0,dog_z+3.45,8,44.5);
         cyl(axis_x,0,column_base,16,5);
         cyl(axis_x,0,column_top-5,16,5);
-        translate([axis_x-6.35,-40,cell_fixed_z+1.5]) cube([12.7,80,12.7]);
+        translate([axis_x-6.35,-cell_body_length/2,cell_fixed_z+1.5])
+            cube([12.7,cell_body_length,12.7]);
     }
     color("royalblue") translate([axis_x,0,dog_z]) rotate([0,0,rotor_angle]) dog();
     color("darkblue") translate([axis_x-6.1,-6,-81]) cube([12.2,22.8,28.5]);
