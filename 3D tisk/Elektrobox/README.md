@@ -19,4 +19,4 @@
 
 V nabídce `dil` vyber **Rozložení elektroniky**. [Náhled zezadu](rozlozeni-elektroniky.png) ukazuje pájivé pole za LCD uprostřed, HX711 vlevo dole, USB‑C uprostřed spodní stěny a Nano ve vlastní kolébce vpravo. Náhled vynechává zadní rám, aby byly vidět desky i konektory.
 
-HX711 má zaměřený obrys **21 × 34 mm** a rozteč otvorů **15 mm** napříč deskou. Vzdálenost osy otvorů od krátké hrany i průměr otvorů jsou zatím předběžné. Pro tisk uchycení se ještě zaměří tyto dva rozměry, čtyři montážní otvory pájivého pole a prostor mini‑USB Nano při zasunutém kabelu.
+HX711 má zaměřený obrys **21 × 34 mm** a rozteč otvorů **15 mm** napříč deskou. Středy otvorů jsou **5 mm od bližší krátké hrany**. Před tiskem uchycení zbývá ověřit průměr otvorů HX711, čtyři montážní otvory pájivého pole a prostor mini‑USB Nano při zasunutém kabelu.
