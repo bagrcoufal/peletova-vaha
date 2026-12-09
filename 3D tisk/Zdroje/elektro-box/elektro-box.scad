@@ -1,6 +1,6 @@
 // Jednotky mm. Výchozí detail je výřez z boxu pro prohlížení.
 /* [Pohled] */
-dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,zkusebni_celo:Zkušební čelo pro tisk]
+dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,rozlozeni_elektroniky:Rozložení elektroniky,zkusebni_celo:Zkušební čelo pro tisk]
 
 /* [Čelo] */
 lcd_sirka = 106;
@@ -24,6 +24,17 @@ usb_okno_vyska = 4.0; // Zkušební hodnota; přeměř kovové tělo.
 usb_stred_okna_od_dosednuti_desky = 3.3; // Zkušební hodnota.
 usb_sirka_ulevy_pod_deskou = 25; // Zkušební hodnota.
 
+/* [Rozmery desek] */
+pajive_pole_sirka = 67;
+pajive_pole_vyska = 30;
+hx711_sirka = 21;
+hx711_vyska = 34;
+hx711_roztec = 15;
+hx711_od_okraje = 4.5; // Předběžná vzdálenost osy od kratší hrany.
+hx711_prumer_otvoru = 2.4; // Předběžná hodnota.
+nano_sirka = 19;
+nano_vyska = 45;
+
 /* [Hidden] */
 
 $fn = 96;
@@ -37,6 +48,9 @@ tloustka_bocnice = 2.5;
 usb_dosednuti_z = 16;
 usb_podlaha_y = -celo_vyska/2;
 usb_osa_y = usb_podlaha_y+usb_vzdalenost_osy_sroubu_od_cela;
+pole_stred = [0,8,26];
+hx_stred = [-50,-11,25];
+nano_stred = [50,5,26];
 
 module lcd_mounts() {
     for(x=[-lcd_roztec_x/2,lcd_roztec_x/2],y=[-lcd_roztec_y/2,lcd_roztec_y/2])
@@ -145,6 +159,73 @@ module panel_buttons_preview() {
     }
 }
 
+module pcb_outline(center,width,height,thickness=1.6) {
+    translate(center+[-width/2,-height/2,0]) cube([width,height,thickness]);
+}
+
+module panel_lcd_board_preview() {
+    // Zadní obrys a konektor LCD jsou odhad pro rozvržení.
+    pcb_outline([0,lcd_y,lcd_hloubka_k_dosednuti-lcd_presah],123,43);
+}
+
+module panel_perfboard_preview() {
+    pcb_outline(pole_stred,pajive_pole_sirka,pajive_pole_vyska);
+}
+
+module hx711_mounts() {
+    for(x=[-hx711_roztec/2,hx711_roztec/2])
+        translate(hx_stred+[x,-hx711_vyska/2+hx711_od_okraje,0]) children();
+}
+
+module panel_hx_board_preview() {
+    difference() {
+        pcb_outline(hx_stred,hx711_sirka,hx711_vyska);
+        hx711_mounts() translate([0,0,-eps])
+            cylinder(d=hx711_prumer_otvoru,h=1.6+2*eps);
+    }
+}
+
+module panel_nano_board_preview() {
+    pcb_outline(nano_stred,nano_sirka,nano_vyska);
+}
+
+module panel_usb_board_preview() {
+    board_bottom = usb_podlaha_y+usb_presah_pres_hranu_desky;
+    difference() {
+        pcb_outline([0,board_bottom+6,usb_dosednuti_z],22,12);
+        usb_mounts() translate([0,0,-eps]) cylinder(d=2.2,h=1.6+2*eps);
+    }
+}
+
+module panel_headers_preview() {
+    translate(pole_stred+[-28,8,1.6]) cube([23,3,6]);
+    translate(pole_stred+[5,8,1.6]) cube([22,3,6]);
+    translate(pole_stred+[-27,-10,1.6]) cube([39,3,6]);
+    translate(pole_stred+[1,-5,1.6]) cylinder(d=8,h=8);
+    translate(hx_stred+[-8,10,1.6]) cube([16,3,6]);
+    translate(hx_stred+[-5.5,-13,1.6]) cube([11,3,6]);
+    translate(hx_stred+[-5,-4,1.6]) cube([10,8,1.5]);
+    for(x=[-7.5,7.5])
+        translate(nano_stred+[x-1.3,-19,1.6]) cube([2.6,38,5]);
+    // Mini-USB směřuje do volného prostoru pod Nano.
+    translate(nano_stred+[-4,-24,1.6]) cube([8,8,3.8]);
+}
+
+module panel_electronics_layout() {
+    // Pohled zezadu bez rámu; montážní rozteče se zatím nevrtají.
+    color("#c1c9d1") intersection() {
+        panel_box_draft();
+        translate([-70,-36,-eps]) cube([140,72,37]);
+    }
+    color("#3d7c61") panel_lcd_board_preview();
+    color("#43865d") panel_perfboard_preview();
+    color("#35674c") panel_hx_board_preview();
+    color("#3d6c9e") panel_nano_board_preview();
+    color("#ad463e") panel_usb_board_preview();
+    color("#323f4e") panel_headers_preview();
+    color("#9daab8") panel_usb_preview();
+}
+
 module panel_usb_detail() {
     // Otoč výřez dnem dolů, aby byly sloupky vidět zevnitř.
     rotate([90,0,0])
@@ -159,3 +240,4 @@ module panel_usb_detail() {
 if(dil=="detail_usb") panel_usb_detail();
 if(dil=="zkusebni_celo") panel_face();
 if(dil=="navrh_boxu") panel_box_draft();
+if(dil=="rozlozeni_elektroniky") panel_electronics_layout();

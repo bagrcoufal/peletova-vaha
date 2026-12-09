@@ -253,25 +253,21 @@ module panel_coordinates() {
     ]) children();
 }
 
-module panel_boards() {
-    translate([panel_x+hloubka_boxu-5.6,-61.5,panel_z-12.5]) cube([1.6,123,43]);
-    translate([panel_x+20,-35,panel_z-24]) cube([1.6,70,50]);
-    for(y=[-29,29],z=[-19,19])
-        translate([panel_x+21.6,y,panel_z+z]) rotate([0,90,0]) ring(7,3.2,16);
-}
-
 module panel_parts() {
     component("panel_box","#4b5565",box)
         panel_coordinates() panel_box_draft(hloubka_boxu);
-    component("panel_boards","#27755f",box) panel_boards();
+    component("panel_boards","#27755f",box) panel_coordinates() {
+        panel_lcd_board_preview();
+        panel_perfboard_preview();
+        panel_hx_board_preview();
+        panel_nano_board_preview();
+        panel_usb_board_preview();
+    }
     component("panel_display","#8ba67b",box)
         panel_coordinates() panel_lcd_preview();
     component("panel_controls","#374151",box) {
         panel_coordinates() panel_buttons_preview();
-        translate([panel_x+17,-28,panel_z-9]) cube([3,18,44]);
-        translate([panel_x+17,4,panel_z+6]) cube([3,24,17]);
-        for(y=[-25,-8,13])
-            translate([panel_x+12,y,panel_z-22]) cube([8,10,7]);
+        panel_coordinates() panel_headers_preview();
     }
     component("panel_usb","#a2b3c2",box)
         panel_coordinates() panel_usb_preview();
