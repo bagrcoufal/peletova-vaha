@@ -4,6 +4,8 @@ Deska má **70 × 30 mm**. Návrh používá mřížku popsanou **A–X a 01–1
 
 ![Pohled shora na osazení](osazeni-pajiveho-pole.png)
 
+[Rub desky s trasami propojek](rub-pajiveho-pole.png) je zrcadlený zleva doprava. Při pohledu ze strany pájení je A vpravo a řada 01 dole. Barevné čáry značí izolované vodiče. Tečky vyznačují pájené plošky.
+
 ## Konektory
 
 | Označení | Pozice od pinu 1 | Zapojení ve stejném pořadí |
