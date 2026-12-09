@@ -14,7 +14,9 @@ flowchart LR
     logic --> nano["Nano · pin 5V"]
     logic --> hx["HX711 · pin VCC"]
     logic --> hall["J2 · 2× Hall 3144"]
-    logic --> panel["J4 · LCD"]
+    logic -->|"+5 V · J4/M09 · LCD pin 2 VCC"| panel["J4 · LCD TM162G"]
+    ground ---|"J4/L09 · LCD piny 1 VSS a 5 R/W"| panel
+    ground ---|"Propojka L09–N09 · LCD pin 3 VO"| panel
     nano -->|D6| servo
     hall -->|D5 a D7| nano
     hx -->|A0 a A1| nano

@@ -8,7 +8,9 @@ flowchart LR
     usb --> logic["+5 V z Nano"]
     logic --> hx["HX711"]
     logic --> hall["2× Hallův spínač"]
-    logic --> lcd["LCD TM162G"]
+    logic -->|"+5 V · pin 2 VCC"| lcd["LCD TM162G"]
+    nano --- ground["Společná GND"]
+    ground ---|"Piny 1 VSS, 3 VO a 5 R/W"| lcd
     snimac["Tenzometr 1 kg"] -->|"E+, E−, A+, A−"| hx
     hx -->|"DAT A0 · CLK A1"| nano
     hall -->|"D5 zavřeno · D7 otevřeno"| nano
@@ -16,7 +18,7 @@ flowchart LR
     nano -->|"D8 až D12 a A2"| lcd
     nano -->|"D6 signál"| servo["Servo MG90S"]
     supply["Samostatný zdroj 5 V / 2 A"] -->|"Napájení serva"| servo
-    supply ---|"Pouze společná GND"| nano
+    supply --- ground
 ```
 
 Nano běží z mini-USB. Pin 5V z Nano napájí logiku na červené liště nepájivého pole a GND jde na modrou lištu. Servo napájej přímo z vlastního stabilizovaného zdroje. Připoj GND zdroje ke GND Nano a kladný výstup zdroje serva veď pouze k servu. Všechny signály mají společnou zem.
