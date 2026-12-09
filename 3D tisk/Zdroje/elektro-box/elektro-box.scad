@@ -1,5 +1,8 @@
-// Čelo tiskni v této orientaci, vnější stranou na podložce. Jednotky mm.
-dil = "zkusebni_celo"; // [zkusebni_celo,navrh_boxu]
+// Jednotky mm. Výchozí detail je výřez z boxu pro prohlížení.
+/* [Pohled] */
+dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,zkusebni_celo:Zkušební čelo pro tisk]
+
+/* [Čelo] */
 lcd_sirka = 106;
 lcd_vyska = 35.5;
 lcd_roztec_x = 115;
@@ -142,5 +145,17 @@ module panel_buttons_preview() {
     }
 }
 
+module panel_usb_detail() {
+    // Otoč výřez dnem dolů, aby byly sloupky vidět zevnitř.
+    rotate([90,0,0])
+        translate([0,-usb_podlaha_y,-usb_dosednuti_z])
+            intersection() {
+                panel_box_draft();
+                translate([-24,usb_podlaha_y-eps,usb_dosednuti_z-8])
+                    cube([48,15,20]);
+            }
+}
+
+if(dil=="detail_usb") panel_usb_detail();
 if(dil=="zkusebni_celo") panel_face();
 if(dil=="navrh_boxu") panel_box_draft();
