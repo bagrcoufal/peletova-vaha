@@ -35,8 +35,11 @@ dolů pod kotouč a přichyť je k příčce a tyči M4 váženého
 rámu. Svazek spoj s kabelem serva níž u spodní příčky.
 Mezi váženým rámem a pevnou základnou nech měkkou volnou
 smyčku. Na obou stranách smyčky kabel uchyť a ověř, že se
-při zatížení pohybuje volně. U zavřeného pláště může svazek
-pokračovat po pevné straně k panelu elektroniky.
+při zatížení pohybuje volně. Kabel serva, Hallových snímačů
+a tenzometru veď po pevné straně k bočnímu průchodu do
+odnímatelného boxu elektroniky. Napájecí USB-C je přímo v boxu.
+Otvory ve dně slouží k výsypu a k montáži výstupního nátrubku,
+pláště a tenzometru.
 
 NOVÉ TIŠTĚNÉ DÍLY
 bowl_deck.stl      Miska a horní deska v jednom kuse
