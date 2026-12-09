@@ -1,6 +1,6 @@
 // Jednotky mm. Výchozí detail je výřez z boxu pro prohlížení.
 /* [Pohled] */
-dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,rozlozeni_elektroniky:Rozložení elektroniky,zkusebni_celo:Zkušební čelo pro tisk]
+dil = "detail_usb"; // [detail_usb:Detail držáku USB-C,navrh_boxu:Celý box,rozlozeni_elektroniky:Rozložení elektroniky,mustek_pajiveho_pole:Můstek pájivého pole,zkusebni_celo:Zkušební čelo pro tisk]
 
 /* [Čelo] */
 lcd_sirka = 106;
@@ -25,8 +25,10 @@ usb_stred_okna_od_dosednuti_desky = 3.3; // Zkušební hodnota.
 usb_sirka_ulevy_pod_deskou = 25; // Zkušební hodnota.
 
 /* [Rozmery desek] */
-pajive_pole_sirka = 67;
+pajive_pole_sirka = 70;
 pajive_pole_vyska = 30;
+pajive_pole_roztec_x = 66;
+pajive_pole_roztec_y = 26;
 hx711_sirka = 21;
 hx711_vyska = 34;
 hx711_roztec = 15;
@@ -50,6 +52,11 @@ usb_dosednuti_z = 16;
 usb_podlaha_y = -celo_vyska/2;
 usb_osa_y = usb_podlaha_y+usb_vzdalenost_osy_sroubu_od_cela;
 pole_stred = [0,8,26];
+mustek_tloustka = 4;
+mustek_vyska_distancni = 2;
+mustek_dosednuti = pole_stred[2]-mustek_tloustka-mustek_vyska_distancni;
+mustek_konec_y = celo_vyska/2-tloustka_bocnice-0.5;
+mustek_sroub_y = mustek_konec_y-2.5;
 hx_stred = [-50,-11,25];
 nano_stred = [50,5,26];
 
@@ -139,8 +146,11 @@ module panel_box_draft(depth=45) {
             rear_flange(depth);
             usb_mount_bosses();
             hx711_supports();
+            perfboard_bridge_anchors();
         }
         usb_openings();
+        perfboard_bridge_ends() translate([0,0,-6])
+            cylinder(d=2,h=6+eps);
         hx711_mounts() translate([0,0,-6])
             cylinder(d=hx711_vodici_prumer,h=6+eps);
     }
@@ -177,12 +187,59 @@ module panel_lcd_board_preview() {
     }
 }
 
+module perfboard_x_positions() {
+    for(x=[-pajive_pole_roztec_x/2,pajive_pole_roztec_x/2])
+        translate([pole_stred[0]+x,0,0]) children();
+}
+
+module perfboard_y_positions() {
+    for(y=[-pajive_pole_roztec_y/2,pajive_pole_roztec_y/2])
+        translate([0,pole_stred[1]+y,0]) children();
+}
+
+module perfboard_end_positions() {
+    for(y=[-mustek_sroub_y,mustek_sroub_y]) translate([0,y,0]) children();
+}
+
+module perfboard_bridge_ends() {
+    perfboard_x_positions() perfboard_end_positions()
+        translate([0,0,mustek_dosednuti]) children();
+}
+
+module perfboard_bridge_anchors() {
+    perfboard_x_positions() for(side=[-1,1]) {
+        scale([1,side,1]) translate([0,mustek_sroub_y,mustek_dosednuti-7]) hull() {
+            cylinder(d=8,h=7);
+            translate([-3.5,mustek_konec_y-mustek_sroub_y+0.35,0]) cube([7,0.65,7]);
+        }
+    }
+}
+
+module perfboard_bridge() {
+    // Můstek tiskni širokou stranou na podložce. Distanční výstupky dávají prostor pájeným vývodům.
+    difference() {
+        union() {
+            translate([-4,-mustek_konec_y,0])
+                cube([8,2*mustek_konec_y,mustek_tloustka]);
+            perfboard_y_positions() translate([0,0,mustek_tloustka-eps])
+                cylinder(d=6,h=mustek_vyska_distancni+eps);
+        }
+        perfboard_end_positions() translate([0,0,-eps])
+            cylinder(d=2.8,h=mustek_tloustka+2*eps);
+        perfboard_y_positions() translate([0,0,1.4])
+            cylinder(d=2,h=mustek_tloustka+mustek_vyska_distancni-1.4+eps);
+    }
+}
+
+module panel_perfboard_bridges() {
+    perfboard_x_positions() translate([0,0,mustek_dosednuti]) perfboard_bridge();
+}
+
 module panel_perfboard_preview() {
     difference() {
         pcb_outline(pole_stred,pajive_pole_sirka,pajive_pole_vyska);
-        // Náhled otvorů. Rozteč rohových sloupků zatím není zaměřená.
-        for(x=[-1,1],y=[-1,1])
-            translate(pole_stred+[x*(pajive_pole_sirka/2-3),y*(pajive_pole_vyska/2-3),-eps])
+        perfboard_x_positions() perfboard_y_positions()
+            translate([0,0,pole_stred[2]-eps])
                 cylinder(d=montazni_prumer_desek,h=1.6+2*eps);
     }
 }
@@ -243,6 +300,7 @@ module panel_electronics_layout() {
         translate([-70,-36,-eps]) cube([140,72,37]);
     }
     color("#3d7c61") panel_lcd_board_preview();
+    color("#c1c9d1") panel_perfboard_bridges();
     color("#43865d") panel_perfboard_preview();
     color("#35674c") panel_hx_board_preview();
     color("#3d6c9e") panel_nano_board_preview();
@@ -266,3 +324,4 @@ if(dil=="detail_usb") panel_usb_detail();
 if(dil=="zkusebni_celo") panel_face();
 if(dil=="navrh_boxu") panel_box_draft();
 if(dil=="rozlozeni_elektroniky") panel_electronics_layout();
+if(dil=="mustek_pajiveho_pole") perfboard_bridge();

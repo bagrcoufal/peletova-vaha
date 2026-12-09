@@ -266,6 +266,7 @@ module panel_parts() {
     component("panel_display","#8ba67b",box)
         panel_coordinates() panel_lcd_preview();
     component("panel_controls","#374151",box) {
+        panel_coordinates() panel_perfboard_bridges();
         panel_coordinates() panel_buttons_preview();
         panel_coordinates() panel_headers_preview();
     }

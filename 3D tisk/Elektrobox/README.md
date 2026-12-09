@@ -12,11 +12,14 @@
 | Tlačítka v řadě | 3 otvory Ø11,8 mm podle nastavení 11,5 + 0,3 mm, sousední středy 32 mm |
 | Slepé otvory sloupků | Zkušební vodicí Ø2 mm, podle skutečných šroubů |
 
-[Model OpenSCAD](../Zdroje/elektro-box/elektro-box.scad) se otevírá na [detailu držáku USB‑C](detail-usb.png). V nabídce `dil` lze přepnout na celý box o hloubce 45 mm nebo na zkušební čelo pro tisk. Koncept obsahuje držák USB‑C na spodní straně s roztečí 16,5 mm. Středy vodicích otvorů leží 3,5 mm od vnějšího líce spodní stěny ve směru zasunutí zástrčky. Konektor přečnívá přes hranu desky o 1,5 mm, takže je pod hranou desky odlehčení. Výřez 9,6 × 4,0 mm, výška jeho osy vůči desce a vodicí otvory Ø2 mm jsou zkušební hodnoty. Úchyty pájivého pole se doplní po změření dílu. K finálnímu návrhu zbývá ověřit obrys zadní části LCD, délku závitu a prostor pro koncovky tlačítek, rozteč otvorů pájivého pole a rozměry USB‑C modulu. [Původní návrh zapojení](../../dokumentace/panel-elektroniky.md)
+[Model OpenSCAD](../Zdroje/elektro-box/elektro-box.scad) se otevírá na [detailu držáku USB‑C](detail-usb.png). V nabídce `dil` lze přepnout na celý box o hloubce 45 mm nebo na zkušební čelo pro tisk. Koncept obsahuje držák USB‑C na spodní straně s roztečí 16,5 mm. Středy vodicích otvorů leží 3,5 mm od vnějšího líce spodní stěny ve směru zasunutí zástrčky. Konektor přečnívá přes hranu desky o 1,5 mm, takže je pod hranou desky odlehčení. Výřez 9,6 × 4,0 mm, výška jeho osy vůči desce a vodicí otvory Ø2 mm jsou zkušební hodnoty.  K finálnímu návrhu zbývá ověřit obrys zadní části LCD, délku závitu a prostor pro koncovky tlačítek, rozměry USB‑C modulu. [Původní návrh zapojení](../../dokumentace/panel-elektroniky.md)
 
 
 ## Rozložení elektroniky
 
 V nabídce `dil` vyber **Rozložení elektroniky**. [Náhled zezadu](rozlozeni-elektroniky.png) ukazuje pájivé pole za LCD uprostřed, HX711 vlevo dole, USB‑C uprostřed spodní stěny a Nano ve vlastní kolébce vpravo. Náhled vynechává zadní rám, aby byly vidět desky i konektory.
 
-HX711 má zaměřený obrys **21 × 34 mm** a rozteč otvorů **15 mm** napříč deskou. Středy otvorů jsou **5 mm od bližší krátké hrany**. PCB LCD, HX711, USB‑C a pájivého pole mají montážní otvory Ø3 mm. V tištěném boxu jsou přidané dva sloupky pro HX711 se slepými vodicími otvory Ø2 mm pro zkoušku se šrouby M2,5. Před finálním tiskem se ještě zaměří rozteče pájivého pole a ověří přístup k mini‑USB Nano při zasunutém kabelu.
+HX711 má zaměřený obrys **21 × 34 mm** a rozteč otvorů **15 mm** napříč deskou. Středy otvorů jsou **5 mm od bližší krátké hrany**. PCB LCD, HX711, USB‑C a pájivého pole mají montážní otvory Ø3 mm. V tištěném boxu jsou přidané dva sloupky pro HX711 se slepými vodicími otvory Ø2 mm pro zkoušku se šrouby M2,5. Před finálním tiskem se ještě ověří přístup k mini‑USB Nano při zasunutém kabelu.
+
+
+Pájivé pole má obrys **70 × 30 mm**, rozteč otvorů **66 × 26 mm** a průchozí otvory **Ø3 mm**. Tisknou se dva stejné [můstky](mustek-pajiveho-pole.stl), širokou stranou naplocho. Můstky se uchycují do boxu přes průchozí Ø2,8 mm. Deska nad nimi dosedá na čtyři distanční výstupky, které ponechávají 2 mm pro spodní pájené vývody. Do slepých otvorů Ø2 mm v můstcích a v boxu se při zkoušce použijí šrouby M2,5. Délku šroubů zvol podle tloušťky dílů a hloubky otvorů.
