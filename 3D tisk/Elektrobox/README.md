@@ -35,3 +35,17 @@ Návrh používá referenční desku Nano V3.0 **43,2 × 18 × 1,6 mm** a celkov
 Pájivé pole je vycentrované mezi horní a spodní stěnou. Vnitřní výška boxu je 59 mm. Deska vysoká 30 mm má u obou delších hran **14,5 mm** k vnitřnímu líci stěny. J5, J2, J4, J6a a J6b jsou v modelu rohové. J8, JP1, J1 a J7 jsou rovné. Pro rohové zástrčky s kabelem je v CAD ověřená orientační obálka do **13,5 mm od osy kolíků** směrem k hraně. Přeměř skutečné zástrčky včetně ohybu kabelů.
 
 Vycentrování desky mění polohu dvou dosedacích výstupků na můstku. Pro tuto verzi použij aktuální můstek ve dvou kusech.
+
+
+## Délky šroubů
+
+| Uchycení | Počet a velikost | Hloubka slepého otvoru v CAD |
+| --- | --- | ---: |
+| LCD a USB‑C modul | 6× M2,5 × 4 mm (4 + 2) | 3,0 mm u LCD, 3,3 mm u USB‑C |
+| HX711 | 2× M2,5 × 6 mm | 6 mm |
+| Pájivé pole k můstkům | 4× M2,5 × 5 mm | 4,6 mm |
+| Můstky k boxu | 4× M2,5 × 8 mm | 6 mm |
+| Kolébka Nano k boxu | 2× M2,5 × 6 mm | 6 mm |
+| Box přes přírubu k plášti | 4× M3 × 16 mm s maticemi a podložkami | Průchozí spoj, délku dolaď podle protirámečku a těsnění |
+
+Pro PCB tabulka předpokládá tloušťku přibližně 1,6 mm a metrické šrouby s nezápustnou hlavou. Délka se měří pod hlavou. U každého slepého otvoru zkontroluj skutečnou hloubku a délku zašroubování. U LCD zabere šroub M2,5 × 4 mm při tloušťce desky 1,6 mm přibližně 2,4 mm. U tlačítek použij matice z balení.
