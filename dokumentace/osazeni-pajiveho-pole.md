@@ -10,11 +10,13 @@ Deska má **70 × 30 mm**. Návrh používá mřížku popsanou **A–X a 01–1
 
 ## Konektory
 
+[Podrobné pořadí vodičů v zástrčkách](konektory-pajiveho-pole.md) přiřazuje ke každému pinu lišty plošku a cílový pin na modulu.
+
 | Označení | Pozice od pinu 1 | Zapojení ve stejném pořadí |
 | --- | --- | --- |
 | J1 Servo | W03, W04, W05 | GND, +5V_SERVO, D6 |
 | J2 Hall | F09 až J09 | GND, +5V_LOGIC, D5 zavřeno, D7 otevřeno, volný |
-| J3 Tenzometr | U modulu HX711 | E+, E−, A+, A− |
+| J3 Tenzometr | U modulu HX711 | E+ červený, E− černý, A+ zelený, A− bílý |
 | J4 LCD | L09 až T09 | GND, +5V_LOGIC, VO, RS/D8, E/D9, DB4/D10, DB5/D11, DB6/D12, DB7/A2 |
 | J5 HX711 | A09 až D09 | GND, +5V_LOGIC, DOUT/A0, SCK/A1 |
 | J6a Nano | A04 až H04 | GND, 5V, A0, A1, D5, D7, D6, D2 |

@@ -14,4 +14,6 @@ Sada obsahuje jen upravenou základnu a držák měřicího konce tenzometru. Jd
 
 Před tiskem ověř rozteč 10 mm uvnitř obou dvojic i závity na obou koncích snímače. Drátek uvádí u vybraného 1kg snímače rozteč 10 mm. Další montážní rozměry je potřeba ověřit na skutečném kusu. [Váhový snímač Drátek](https://dratek.cz/arduino-platforma/2205-vahovy-senzor-1kg.html)
 
+[Zapojení vodičů tenzometru na J3 u HX711](../../dokumentace/konektory-pajiveho-pole.md#j3-tenzometr--přímo-na-hx711).
+
 Zdroj je [hlavní model OpenSCAD](../Zdroje/primy-pohon/peletova-vaha-primy-pohon.scad). Pro tyto STL byly při exportu nastaveny `cell_pair_pitch=10` a `cell_mount_spacing=54`. Ve výchozí sadě zůstává rozteč 15 mm. Rozteč mezi středy dvojic a průměry průchozích otvorů lze nastavit parametry `cell_mount_spacing`, `cell_free_clearance` a `cell_fixed_clearance`.

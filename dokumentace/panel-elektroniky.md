@@ -31,6 +31,8 @@ flowchart LR
 
 ## Konektory na pájivém poli
 
+[Podrobné pořadí vodičů v zástrčkách](konektory-pajiveho-pole.md) přiřazuje ke každému pinu lišty plošku a cílový pin na modulu.
+
 [Plánek osazení, přívod USB‑C a tabulka propojek](osazeni-pajiveho-pole.md) používají souřadnice desky 70 × 30 mm.
 
 Použij polarizované konektory s aretací. U J1 zvol typ a kontakty dimenzované na proud serva. Označ konektory a pin 1 na desce i na kabelu. Čísla níže jsou navržené pořadí pinů tohoto projektu.
