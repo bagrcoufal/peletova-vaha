@@ -30,3 +30,8 @@ Pájivé pole má obrys **70 × 30 mm**, rozteč otvorů **66 × 26 mm** a průc
 [Kolébku](kolebka-nano-v3.stl) vytiskni naplocho se západkami vzhůru. V návrhu boxu má vlastní dvojici kotev na pravé bočnici. Otvory v kolébce mají **Ø2,8 mm**, rozteč **24 mm** a počítají se šrouby M2,5. Připevni kolébku k boxu a potom do ní opatrně usaď Nano konektorem mini‑USB dolů. Čtyři západky drží desku za rohy. Uprostřed je otvor pro pájené kolíky.
 
 Návrh používá referenční desku Nano V3.0 **43,2 × 18 × 1,6 mm** a celkovou vůli **0,45 mm** v šířce i délce. Před finálním tiskem ověř lícování na vlastním Nano a prostor pro nasazený mini‑USB kabel. [Náhled kolébky](kolebka-nano-v3.png) · [Mechanický výkres Arduino Nano](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf#page=11)
+
+
+Pájivé pole je vycentrované mezi horní a spodní stěnou. Vnitřní výška boxu je 59 mm. Deska vysoká 30 mm má u obou delších hran **14,5 mm** k vnitřnímu líci stěny. J5, J2, J4, J6a a J6b jsou v modelu rohové. J8, JP1, J1 a J7 jsou rovné. Pro rohové zástrčky s kabelem je v CAD ověřená orientační obálka do **13,5 mm od osy kolíků** směrem k hraně. Přeměř skutečné zástrčky včetně ohybu kabelů.
+
+Vycentrování desky mění polohu dvou dosedacích výstupků na můstku. Pro tuto verzi použij aktuální můstek ve dvou kusech.

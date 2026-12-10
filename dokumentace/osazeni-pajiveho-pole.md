@@ -23,12 +23,14 @@ Deska má **70 × 30 mm**. Návrh používá mřížku popsanou **A–X a 01–1
 | J8 tlačítka | R07 až U07 | Společná GND, START/STOP/D2, TARE/D3, SEZÓNA/D4 |
 | JP1 napájení logiky | V07, V08 | VBUS ze vstupu, +5V_LOGIC |
 
+J5, J2 a J4 použij rohové a otoč je k horní delší hraně desky. J6a a J6b jsou rohové směrem k dolní delší hraně. **J8, JP1, J1 a přívod USB‑C na J7 zůstávají rovné.** Souřadnice kolíků zůstávají podle tabulky. Při zkoušce nasaď i protikusy s vodiči a ověř ohyb kabelů.
+
 U odpojovaných svazků označ pin 1 na desce i na kabelu. U J1 a J7 použij konektor dimenzovaný na skutečný proud nebo připájený svazek s odlehčením tahu. J6a a J6b jsou dva odpojitelné svazky od Nano, takže se deska připojí samostatně mimo pole.
 
 ## Napájení z USB‑C
 
 - Z červeného USB‑C modulu zaveď na pole dva vodiče, **VBUS → T02** a **GND → T04**. Vodiče D+ a D− se pro napájení nepřipojují. Před připojením dalších modulů ověř polaritu a napětí přibližně 5 V. Odpory CC jsou na modulu osazené. Před zapojením ostatních desek ověř 5 V i po otočení USB-C zástrčky.
-- Na spodku desky veď přímo **T02 → W04** a **T04 → W03** krátkými vodiči přibližně **0,34 mm²**. Na W04 a W03 připoj paralelně elektrolyt **C1 (470–1000 µF / min. 10 V)** a keramiku **C2 (100 nF)**. Elektrolyt dej naležato do zóny vedle J7 a ověř jeho výšku vůči zadnímu dílu. Kladný vývod jde na W04.
+- Na spodku desky veď přímo **T02 → W04** a **T04 → W03** krátkými vodiči přibližně **0,34 mm²**. Na W04 a W03 připoj paralelně elektrolyt **C1 (470–1000 µF / min. 10 V)** a keramiku **C2 (100 nF)**. Elektrolyt dej naležato mezi řady 04 a 09 a ověř jeho výšku vůči zadnímu dílu. Kladný vývod jde na W04.
 - Z bodu **T02** odboč také na **V07**. Za JP1 vede **V08** na rozvod **+5V_LOGIC**, například přes I06. Zem logiky veď vlastní odbočkou z **T04**, například přes A06. Návrat serva vede přímo do T04.
 - **Zem logiky:** A06 propojit s A04, A09, F09, L09 a R07. **+5V_LOGIC:** I06 propojit s V08, B04, B09, G09, M09, E06 a J06. Kladné propojky pro servo a logiku se potkají na vstupu jen při zasunuté JP1.
 - Pro programování vyjmi JP1 a odpoj přívod USB‑C i servo. Připoj mini‑USB Nano k počítači podle [postupu zapojení](panel-elektroniky.md#napájení).

@@ -29,6 +29,7 @@ pajive_pole_sirka = 70;
 pajive_pole_vyska = 30;
 pajive_pole_roztec_x = 66;
 pajive_pole_roztec_y = 26;
+pajive_pole_posun_y = 0; // 0 je střed boxu.
 hx711_sirka = 21;
 hx711_vyska = 34;
 hx711_roztec = 15;
@@ -54,7 +55,7 @@ tloustka_bocnice = 2.5;
 usb_dosednuti_z = 16;
 usb_podlaha_y = -celo_vyska/2;
 usb_osa_y = usb_podlaha_y+usb_vzdalenost_osy_sroubu_od_cela;
-pole_stred = [0,8,26];
+pole_stred = [0,pajive_pole_posun_y,26];
 mustek_tloustka = 4;
 mustek_vyska_distancni = 2;
 mustek_dosednuti = pole_stred[2]-mustek_tloustka-mustek_vyska_distancni;
@@ -356,17 +357,34 @@ module perfboard_header(column,row,pins,vertical=false) {
         translate([-1.27,-1.27,0]) cube([pins*2.54,2.54,6]);
 }
 
-module panel_headers_preview() {
-    perfboard_header(0,9,4); // J5 HX711
-    perfboard_header(5,9,5); // J2 Hall
-    perfboard_header(11,9,9); // J4 LCD
-    perfboard_header(0,4,8); // J6a Nano
-    perfboard_header(9,4,8); // J6b Nano
+module perfboard_right_angle(column,row,pins,direction,plug_envelope=false) {
+    // Jmenovitá obálka lišty a zástrčky s kabelem, souřadnice mřížky jsou stejné.
+    perfboard_pad(column,row) scale([1,direction,1]) {
+        if (plug_envelope)
+            translate([-1.65,4.52,0.5]) cube([pins*2.54+0.76,8.98,5.5]);
+        else {
+            translate([-1.27,-1.27,0]) cube([pins*2.54,2.54,4]);
+            for(pin=[0:pins-1]) translate([pin*2.54-0.32,1.27,2.08])
+                cube([0.64,3.2,0.64]);
+        }
+    }
+}
+
+module perfboard_long_edge_connectors(plug_envelope=false) {
+    perfboard_right_angle(0,9,4,1,plug_envelope); // J5 HX711
+    perfboard_right_angle(5,9,5,1,plug_envelope); // J2 Hall
+    perfboard_right_angle(11,9,9,1,plug_envelope); // J4 LCD
+    perfboard_right_angle(0,4,8,-1,plug_envelope); // J6a Nano
+    perfboard_right_angle(9,4,8,-1,plug_envelope); // J6b Nano
+}
+
+module panel_headers_preview(long_edges=true) {
+    if(long_edges) perfboard_long_edge_connectors();
     perfboard_header(17,7,4); // J8 tlačítka
     perfboard_header(21,7,2,true); // JP1
     perfboard_header(22,3,3,true); // J1 servo
     perfboard_pad(19,2) translate([-3.5,-2.5,0]) cube([7,10.08,7.5]); // J7 USB-C, svorka
-    perfboard_pad(13,1.75) translate([0,0,3.8]) rotate([0,90,0])
+    perfboard_pad(11,6.1) translate([0,0,3.8]) rotate([0,90,0])
         cylinder(d=7.6,h=10); // Orientační obálka kondenzátoru C1 naležato
     translate(hx_stred+[-8,10,1.6]) cube([16,3,6]);
     translate(hx_stred+[-5.5,-13,1.6]) cube([11,3,6]);
